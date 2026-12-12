@@ -667,7 +667,7 @@ export function startDrive({ container, order, mode = 'delivery', quality = 'aut
       if(brake)speed -= 25*dt;
       speed=clamp(speed,-7,topSpeed);
       if(cruise&&!brake&&speed<26)speed=Math.min(26,speed+12*dt);
-      yaw += steer*dt*(.46+Math.abs(speed)*.027)*(speed<-.2?-1:1);
+      yaw -= steer*dt*(.46+Math.abs(speed)*.027)*(speed<-.2?-1:1);
     }else{speed=0;}
     car.group.rotation.y=yaw;car.group.rotation.z=lerp(car.group.rotation.z,-steer*.065,1-Math.exp(-3.5*dt));
     tempForward.set(Math.sin(yaw),0,Math.cos(yaw));
@@ -676,7 +676,7 @@ export function startDrive({ container, order, mode = 'delivery', quality = 'aut
     if(road.distance>7.7)speed=Math.max(-4,speed-(road.distance>20?19:8)*dt);
     if(road.distance>55){speed*=.94;}
     car.group.position.y=terrainHeight(car.group.position.x,car.group.position.z)+Math.sin(elapsed*12)*Math.min(.025,Math.abs(speed)*.00055);
-    car.wheels.forEach((wheel)=>{wheel.rotation.x -= speed*dt*1.45;wheel.rotation.y=wheel.userData.front?steer*.34:0;});
+    car.wheels.forEach((wheel)=>{wheel.rotation.x -= speed*dt*1.45;wheel.rotation.y=wheel.userData.front?-steer*.34:0;});
     if(!freeRide&&!finished&&progress<checkpoints.length){const p=checkpoints[progress];if(Math.hypot(car.group.position.x-p.x,car.group.position.z-p.z)<11){progress++;if(progress>=checkpoints.length)complete();else objectiveEl.textContent=`路标 ${progress}/${checkpoints.length} 已经过，继续沿着海岸前进。`;}}
     markers.forEach((marker,i)=>{marker.rotation.z+=dt*.42;marker.material.emissiveIntensity=i===progress?1.85:.55;marker.scale.setScalar(i===progress?1+Math.sin(elapsed*2.7)*.055:1);});
     const kmh=Math.round(Math.abs(speed)*3.6);speedEl.textContent=String(kmh).padStart(2,'0');
