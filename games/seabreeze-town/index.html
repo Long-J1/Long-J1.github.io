@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f3f0e7" />
+  <meta name="description" content="海风小镇：悠闲生活。一款融合小店经营与海岸配送的单人网页游戏。" />
+  <title>海风小镇 · 悠闲生活</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="返回小镇主页">
+        <span class="brand-mark">海</span>
+        <span><b>海风小镇</b><small>SEABREEZE TOWN</small></span>
+      </a>
+      <nav class="main-nav" aria-label="游戏模式">
+        <button class="nav-btn active" data-view="shop">小店经营</button>
+        <button class="nav-btn" data-view="town">小镇地图</button>
+        <button class="nav-btn" data-view="drive">海岸驾驶</button>
+      </nav>
+      <div class="wallet-row">
+        <span class="wallet-pill"><i class="coin-dot">✦</i><b id="money">260</b><small>贝壳币</small></span>
+        <span class="wallet-pill"><i class="heart-dot">♥</i><b id="rep">0</b><small>人气</small></span>
+        <button class="icon-btn" id="settings-open" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-shop" class="view active-view">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow">星期 <span id="day-name">一</span> · 第 <span id="day-number">1</span> 天</div>
+            <h1>今天也要让小店热闹起来。<span class="heading-sparkle">✦</span></h1>
+            <p>补好货、接下委托，再开车把岛上的小惊喜送到家。</p>
+          </div>
+          <div class="weather-chip"><span id="weather-icon">☀</span><span><b id="weather-name">晴朗</b><small>海风轻轻吹</small></span></div>
+        </div>
+
+        <div class="shop-layout">
+          <section class="shop-hero card">
+            <div class="shop-art">
+              <div class="sun-disc"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+              <div class="sea-band"></div><div class="hill hill-back"></div><div class="hill hill-front"></div>
+              <div class="shop-building">
+                <div class="roof"></div><div class="awning"><span>海风小铺</span></div>
+                <div class="shop-front"><div class="window"><i></i></div><div class="door"><i></i></div><div class="window"><i></i></div></div>
+                <div class="sign-board">✿ 今日新鲜 ✿</div>
+              </div>
+              <div class="flower flower-a">✿</div><div class="flower flower-b">✿</div><div class="flower flower-c">✿</div>
+              <div class="hero-caption"><span class="live-dot"></span> 小店营业中 <small>你的第一间小店</small></div>
+            </div>
+            <div class="shop-summary">
+              <div><span class="eyebrow">当前店铺</span><h2>海风杂货铺</h2><p id="shop-level-text">一级小店 · 刚刚开张</p></div>
+              <div class="summary-stats"><span><b id="customer-total">0</b><small>累计顾客</small></span><span><b id="shop-level">1</b><small>店铺等级</small></span></div>
+            </div>
+          </section>
+
+          <section class="card stock-card">
+            <div class="section-title"><div><span class="eyebrow">STOCK & SHELVES</span><h2>货架库存</h2></div><span class="subtle-tag">靠近生活的小生意</span></div>
+            <div class="stock-list" id="stock-list"></div>
+            <div class="buy-row">
+              <button class="soft-btn" data-buy="fruit">进水果箱 <b>−36</b></button>
+              <button class="soft-btn" data-buy="bread">进面包筐 <b>−48</b></button>
+              <button class="soft-btn" data-buy="milk">进牛奶箱 <b>−42</b></button>
+            </div>
+            <div class="card-footnote">货物会在营业和配送中消耗。先备货，再决定今天怎么安排。</div>
+          </section>
+
+          <section class="card orders-card">
+            <div class="section-title"><div><span class="eyebrow">TODAY'S REQUESTS</span><h2>岛民委托</h2></div><span class="count-badge" id="order-count">1 个新委托</span></div>
+            <div id="orders-list" class="orders-list"></div>
+          </section>
+
+          <section class="card open-card">
+            <div class="section-title"><div><span class="eyebrow">A LITTLE SHOP LIFE</span><h2>打理小店</h2></div><span class="leaf-stamp">❧</span></div>
+            <div class="open-row">
+              <div class="open-copy"><b>开始今天的营业</b><small>顾客会来买货，按库存自动结账。</small></div>
+              <button class="primary-btn" id="open-shop">开始营业 <span>→</span></button>
+            </div>
+            <div class="upgrade-grid" id="upgrade-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <section id="view-town" class="view">
+        <div class="page-heading compact-heading"><div><div class="eyebrow">YOUR LITTLE ISLAND</div><h1>小镇地图</h1><p>慢慢认识这座岛，新的地方会随着小店成长而开放。</p></div></div>
+        <div class="town-layout">
+          <div class="town-map card">
+            <div class="map-water"></div><div class="map-island">
+              <div class="map-road"></div>
+              <button class="map-pin pin-shop selected" data-location="shop"><span>⌂</span><b>海风小铺</b><small>你的家</small></button>
+              <button class="map-pin pin-harbor" data-location="harbor"><span>⚓</span><b>小渔港</b><small>海鲜和故事</small></button>
+              <button class="map-pin pin-lighthouse" data-location="lighthouse"><span>◉</span><b>灯塔湾</b><small>第一条配送路线</small></button>
+              <button class="map-pin pin-forest locked" data-location="forest"><span>♧</span><b>雾林小径</b><small>人气 3 解锁</small></button>
+              <button class="map-pin pin-cabin locked" data-location="cabin"><span>⌂</span><b>山坡小屋</b><small>人气 6 解锁</small></button>
+              <span class="map-label label-north">北风海湾</span><span class="map-label label-south">白沙海岸</span>
+              <span class="map-decoration deco-boat">⛵</span><span class="map-decoration deco-cloud">☁</span>
+            </div>
+            <div class="map-legend"><span><i class="legend-dot open"></i> 已开放</span><span><i class="legend-dot locked"></i> 尚未开放</span><span>✦ 每个地方都有新委托</span></div>
+          </div>
+          <aside class="card location-panel" id="location-panel"><span class="eyebrow">PLACE DETAILS</span><div class="location-icon">⌂</div><h2>海风小铺</h2><p>这是你经营的小店，也是每一天冒险的起点。</p><div class="location-facts"><span>状态<b>已开放</b></span><span>可做的事<b>备货 · 营业 · 接单</b></span></div><button class="primary-btn full-btn" data-view="shop">回到小店 →</button></aside>
+        </div>
+      </section>
+
+      <section id="view-drive" class="view drive-view">
+        <div class="drive-topline"><div><span class="eyebrow">COASTAL DELIVERY</span><h1>沿海配送 <small>把好心情送到岛的另一边</small></h1></div><div class="drive-status" id="drive-status">选择一份委托后出发</div></div>
+        <div class="drive-shell card">
+          <div id="drive-canvas-wrap" class="drive-canvas-wrap">
+            <div class="drive-loading" id="drive-loading"><div class="loading-sun"></div><b>正在整理海岸风景…</b><small>海风小镇 · 海岛公路</small></div>
+            <div class="drive-hud top-left-hud"><span class="route-chip">当前路线</span><b id="drive-destination">灯塔湾</b><small id="drive-objective">沿着路上的蓝色路标前进</small></div>
+            <div class="drive-hud speed-hud"><span id="speed-value">0</span><small>KM/H</small></div>
+            <div class="drive-progress"><span id="route-progress" style="width:0%"></span></div>
+            <div class="drive-hint" id="drive-hint">WASD 驾驶 · R 回到道路 · ESC 返回小店</div>
+            <button class="drive-home" id="drive-home">← 返回小店</button>
+            <div class="drive-complete" id="drive-complete" hidden><div class="complete-star">✦</div><span class="eyebrow">DELIVERY COMPLETED</span><h2>准时送达！</h2><p id="delivery-result">岛民收到了期待已久的包裹。</p><div class="reward-line" id="delivery-reward">+ 80 贝壳币</div><button id="continue-shop" class="primary-btn">回到小店 →</button></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer"><span>海风小镇 · 悠闲生活 <i>✦</i> V0.1</span><span>一间小店，一座岛，还有很多故事。</span></footer>
+  </div>
+
+  <dialog id="settings-dialog" class="settings-dialog"><form method="dialog"><button class="dialog-close" aria-label="关闭">×</button><span class="eyebrow">A QUIET LITTLE SETTING</span><h2>游戏设置</h2><label class="setting-row"><span>画面质量<small>自动适配你的设备</small></span><select id="quality"><option value="auto">自动</option><option value="low">流畅</option><option value="high">高画质</option></select></label><p class="card-footnote">游戏会自动保存到当前浏览器。换浏览器或设备不会自动同步。</p><div class="dialog-actions"><button class="soft-btn" id="reset-save" type="button">重新开始</button><button class="primary-btn" value="close">完成</button></div></form></dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
