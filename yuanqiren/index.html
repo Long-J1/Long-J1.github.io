@@ -156,21 +156,21 @@
   .page-yuanqiren #wrap > .outer { max-width: 1180px; }
   .page-yuanqiren #header-inner { max-width: 1180px; }
   .page-yuanqiren {
-    --yq-accent: #9061e0;
-    --yq-accent-bright: #f191d0;
-    --yq-accent-strong: #7c4de0;
-    --yq-soft: rgba(166, 120, 240, .14);
-    --yq-line: rgba(166, 120, 240, .32);
-    --yq-dark-1: #1a102e;
-    --yq-dark-2: #281742;
-    --yq-dark-3: #3a1d57;
-    --yq-on-dark: #f5f0ff;
-    --yq-on-dark-sub: #f0c2e6;
+    --yq-accent: #3b5d8f;
+    --yq-accent-bright: #7fa3d1;
+    --yq-accent-strong: #223f66;
+    --yq-soft: rgba(59, 93, 143, .10);
+    --yq-line: rgba(59, 93, 143, .26);
+    --yq-dark-1: #fcfaf4;
+    --yq-dark-2: #f6f0e4;
+    --yq-dark-3: #efe6d6;
+    --yq-on-dark: #1f3a5f;
+    --yq-on-dark-sub: #223f66;
   }
   html.night .page-yuanqiren {
-    --yq-accent-strong: #c4b5fd;
-    --yq-soft: rgba(183, 148, 246, .18);
-    --yq-line: rgba(214, 188, 250, .32);
+    --yq-accent-strong: #9bb9e2;
+    --yq-soft: rgba(140, 170, 210, .14);
+    --yq-line: rgba(170, 195, 225, .30);
   }
   .yq-page { padding: 6px 0 30px; }
   .yq-page * { box-sizing: border-box; }
@@ -180,17 +180,17 @@
     position: relative; margin: 24px 0 28px; padding: 46px 44px 42px;
     border-radius: 26px; overflow: hidden; color: var(--yq-on-dark);
     background:
-      radial-gradient(880px 420px at 90% 8%, rgba(241, 145, 208, .34), transparent 62%),
-      radial-gradient(640px 340px at 0% 100%, rgba(139, 92, 246, .30), transparent 64%),
+      radial-gradient(880px 420px at 90% 8%, rgba(108, 146, 196, .24), transparent 62%),
+      radial-gradient(640px 340px at 0% 100%, rgba(214, 196, 160, .34), transparent 64%),
       linear-gradient(135deg, var(--yq-dark-1) 0%, var(--yq-dark-2) 50%, var(--yq-dark-3) 100%);
-    border: 1px solid rgba(214, 188, 250, .26);
-    box-shadow: 0 24px 64px rgba(60, 30, 100, .32);
+    border: 1px solid rgba(59, 93, 143, .18);
+    box-shadow: 0 24px 64px rgba(74, 58, 36, .18);
     display: grid; grid-template-columns: 1.22fr .82fr; gap: 28px; align-items: center;
   }
   .yq-hero::before {
     content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
-    background-image: linear-gradient(rgba(214, 188, 250, .07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(214, 188, 250, .07) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(59, 93, 143, .07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(59, 93, 143, .07) 1px, transparent 1px);
     background-size: 44px 44px;
     mask-image: linear-gradient(180deg, rgba(0,0,0,.8), transparent 78%);
     -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.8), transparent 78%);
@@ -198,17 +198,17 @@
   .yq-hero-copy { position: relative; z-index: 1; min-width: 0; }
   .yq-eyebrow {
     display: inline-flex; align-items: center; gap: 8px; padding: 6px 13px; border-radius: 999px;
-    background: rgba(241, 145, 208, .14); border: 1px solid rgba(244, 178, 222, .34);
-    color: #f5d0fe; font-size: 12.5px; font-weight: 600; letter-spacing: .3px;
+    background: rgba(59, 93, 143, .10); border: 1px solid rgba(59, 93, 143, .22);
+    color: #223f66; font-size: 12.5px; font-weight: 600; letter-spacing: .3px;
   }
-  .yq-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #f0b8df; box-shadow: 0 0 0 4px rgba(240, 184, 223, .20); }
+  .yq-eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: #4a74ad; box-shadow: 0 0 0 4px rgba(74, 116, 173, .16); }
   .yq-hero h1 {
     margin: 18px 0 8px; font-size: 2.85em; line-height: 1.15; letter-spacing: 1px; font-weight: 800;
-    color: #fff !important; border: 0; padding: 0;
+    color: #1c3354 !important; border: 0; padding: 0;
   }
-  .yq-hero h1 span { background: linear-gradient(135deg, #c4b5fd, #f9a8d4); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .yq-hero-tag { margin: 0 0 12px; font-size: 1.24em; font-weight: 600; color: #f3e8ff; }
-  .yq-hero-lead { margin: 0 0 24px; max-width: 540px; font-size: 15px; line-height: 1.85; color: #d9c9ee; }
+  .yq-hero h1 span { background: linear-gradient(135deg, #223f66, #5b82b8); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .yq-hero-tag { margin: 0 0 12px; font-size: 1.24em; font-weight: 600; color: #2a4466; }
+  .yq-hero-lead { margin: 0 0 24px; max-width: 540px; font-size: 15px; line-height: 1.85; color: #4c5d72; }
   .yq-cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .yq-btn {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -218,61 +218,61 @@
   }
   .yq-btn:hover { transform: translateY(-2px); opacity: 1; }
   .yq-btn.primary {
-    background: var(--grad); color: #fff !important;
-    box-shadow: 0 10px 26px rgba(122, 84, 186, .30);
+    background: linear-gradient(135deg, #42689c, #223f66); color: #fff !important;
+    box-shadow: 0 10px 26px rgba(34, 63, 102, .30);
   }
-  .yq-btn.primary:hover { box-shadow: 0 14px 32px rgba(122, 84, 186, .42); }
-  .yq-btn.dark { background: #281742; color: #f5f0ff !important; border-color: #281742; box-shadow: 0 10px 24px rgba(60, 30, 100, .22); }
-  .yq-btn.ghost { background: rgba(255, 255, 255, .09); color: #f5f3ff !important; border-color: rgba(230, 210, 255, .36); }
-  .yq-btn.ghost:hover { background: rgba(255, 255, 255, .14); }
+  .yq-btn.primary:hover { box-shadow: 0 14px 32px rgba(34, 63, 102, .42); }
+  .yq-btn.dark { background: #223f66; color: #fbf7ee !important; border-color: #223f66; box-shadow: 0 10px 24px rgba(34, 63, 102, .22); }
+  .yq-btn.ghost { background: rgba(255, 255, 255, .58); color: #223f66 !important; border-color: rgba(59, 93, 143, .24); }
+  .yq-btn.ghost:hover { background: #fff; }
   .yq-btn.outline { background: var(--glass-strong); color: var(--text) !important; border-color: var(--glass-border); }
   .yq-btn.big { padding: 15px 30px; font-size: 16.5px; }
-  .yq-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-size: 12.5px; color: #b9a8d6; }
+  .yq-hero-meta { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; font-size: 12.5px; color: #657286; }
   .yq-hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
-  .yq-hero-meta b { color: #ede9fe; font-weight: 600; }
+  .yq-hero-meta b { color: #1f3a5f; font-weight: 600; }
 
   /* CSS 手机界面示意 */
   .yq-hero-visual { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .yq-phone {
     width: 236px; border-radius: 36px; padding: 10px; transform: rotate(1.5deg);
-    background: linear-gradient(180deg, #0b1220, #0f172a);
-    border: 1px solid rgba(148, 163, 184, .30);
-    box-shadow: 0 28px 56px rgba(0, 0, 0, .48), 0 0 0 6px rgba(15, 23, 42, .45);
+    background: linear-gradient(180deg, #12233c, #0c1a2e);
+    border: 1px solid rgba(186, 206, 232, .28);
+    box-shadow: 0 28px 56px rgba(9, 20, 38, .40), 0 0 0 6px rgba(16, 32, 54, .32);
   }
   .yq-phone-screen {
     border-radius: 27px; padding: 15px 13px 14px; min-height: 388px;
-    background: linear-gradient(180deg, #1a1230 0%, #130d24 58%, #0c0818 100%);
-    display: flex; flex-direction: column; gap: 10px; color: #ede9fe;
+    background: linear-gradient(180deg, #1a3050 0%, #14263f 58%, #0d1a2d 100%);
+    display: flex; flex-direction: column; gap: 10px; color: #f1ede3;
   }
-  .yq-phone-status { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #9d8ec2; padding: 0 4px; }
+  .yq-phone-status { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: #93a7c2; padding: 0 4px; }
   .yq-phone-status .sig { letter-spacing: 1px; }
   .yq-phone-appbar { display: flex; justify-content: space-between; align-items: center; padding: 2px 2px 0; }
-  .yq-phone-appbar .name { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #f8f5ff; }
-  .yq-phone-appbar .logo { width: 21px; height: 21px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #fff; background: linear-gradient(135deg, #d8b4fe, #9061e0); }
-  .yq-phone-appbar .ver { font-size: 9px; color: #8d82ad; }
+  .yq-phone-appbar .name { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 700; color: #fbf7ee; }
+  .yq-phone-appbar .logo { width: 21px; height: 21px; border-radius: 7px; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 800; color: #1f3a5f; background: linear-gradient(135deg, #f7eedc, #d9c49e); }
+  .yq-phone-appbar .ver { font-size: 9px; color: #8fa3bd; }
   .yq-phone-orb-wrap { display: flex; flex-direction: column; align-items: center; padding: 7px 0 2px; }
   .yq-phone-orb {
     width: 94px; height: 94px; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-    background: radial-gradient(circle at 34% 28%, #f9a8d4, #b07cf5 55%, #7c4de0);
+    background: radial-gradient(circle at 34% 28%, #a8c6ef, #4c78b0 55%, #2b507f);
     color: #fff; font-size: 13px; font-weight: 800;
-    box-shadow: 0 0 0 9px rgba(183, 148, 246, .13), 0 0 0 19px rgba(183, 148, 246, .06), 0 12px 28px rgba(124, 77, 224, .36);
+    box-shadow: 0 0 0 9px rgba(120, 156, 205, .13), 0 0 0 19px rgba(120, 156, 205, .06), 0 12px 28px rgba(34, 66, 110, .34);
   }
   .yq-phone-orb small { font-size: 8.5px; font-weight: 600; opacity: .72; }
   .yq-phone-orb-ico { font-size: 17px; line-height: 1; }
-  .yq-phone-hint { margin-top: 11px; font-size: 9px; color: #8d82ad; }
-  .yq-phone-card { border-radius: 12px; padding: 9px 10px; background: rgba(46, 36, 76, .62); border: 1px solid rgba(183, 148, 246, .18); }
+  .yq-phone-hint { margin-top: 11px; font-size: 9px; color: #8fa3bd; }
+  .yq-phone-card { border-radius: 12px; padding: 9px 10px; background: rgba(252, 248, 240, .07); border: 1px solid rgba(196, 214, 236, .16); }
   .yq-phone-card .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .yq-phone-card .lbl { font-size: 9px; color: #a99bc9; }
-  .yq-phone-card .val { font-size: 11px; font-weight: 650; color: #f5f3ff; }
-  .yq-phone-card .flag { width: 7px; height: 7px; border-radius: 50%; background: #c4b5fd; display: inline-block; margin-right: 5px; box-shadow: 0 0 0 3px rgba(196, 181, 253, .18); }
+  .yq-phone-card .lbl { font-size: 9px; color: #9fb3cc; }
+  .yq-phone-card .val { font-size: 11px; font-weight: 650; color: #fbf7ee; }
+  .yq-phone-card .flag { width: 7px; height: 7px; border-radius: 50%; background: #f2dfb8; display: inline-block; margin-right: 5px; box-shadow: 0 0 0 3px rgba(242, 223, 184, .18); }
   .yq-phone-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
   .yq-phone-stats .yq-phone-card { padding: 8px 9px; }
   .yq-phone-stats .val { font-size: 12px; margin-top: 3px; }
   .yq-phone-list { display: flex; flex-direction: column; gap: 6px; margin-top: 1px; }
-  .yq-phone-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 9px; background: rgba(20, 14, 36, .50); border: 1px solid rgba(183, 148, 246, .14); font-size: 9.5px; color: #d6c9ee; }
-  .yq-phone-item b { color: #f8f5ff; font-weight: 600; }
-  .yq-phone-item .tag { color: #f0b8df; font-size: 8.5px; }
-  .yq-phone-caption { margin-top: 12px; font-size: 11px; color: #a99bc9; letter-spacing: .5px; }
+  .yq-phone-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 9px; border-radius: 9px; background: rgba(9, 20, 38, .42); border: 1px solid rgba(196, 214, 236, .12); font-size: 9.5px; color: #cfdbe9; }
+  .yq-phone-item b { color: #fbf7ee; font-weight: 600; }
+  .yq-phone-item .tag { color: #e8d5ae; font-size: 8.5px; }
+  .yq-phone-caption { margin-top: 12px; font-size: 11px; color: #6c7f97; letter-spacing: .5px; }
 
   /* ---------- Common sections ---------- */
   .yq-section { margin: 38px 0; scroll-margin-top: 86px; }
@@ -299,8 +299,8 @@
     box-shadow: 0 12px 32px var(--shadow); transition: transform .25s ease, box-shadow .25s ease;
   }
   .yq-plan:hover { transform: translateY(-3px); box-shadow: 0 18px 42px var(--shadow-deep); }
-  .yq-plan.featured { border-color: var(--yq-line); box-shadow: 0 16px 40px rgba(122, 84, 186, .18); }
-  .yq-plan .plan-badge { position: absolute; top: -12px; right: 20px; padding: 3px 12px; border-radius: 999px; background: var(--grad); color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 6px 16px rgba(122, 84, 186, .25); }
+  .yq-plan.featured { border-color: var(--yq-line); box-shadow: 0 16px 40px rgba(34, 63, 102, .16); }
+  .yq-plan .plan-badge { position: absolute; top: -12px; right: 20px; padding: 3px 12px; border-radius: 999px; background: linear-gradient(135deg, #42689c, #223f66); color: #fff; font-size: 12px; font-weight: 800; box-shadow: 0 6px 16px rgba(34, 63, 102, .25); }
   .yq-plan-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
   .yq-plan h3 { margin: 0 0 4px; font-size: 1.18em; color: var(--text); }
   .yq-plan .plan-sub { color: var(--text-3); font-size: 12.5px; }
@@ -340,23 +340,43 @@
   .yq-install-step .no { font-family: Consolas, monospace; font-weight: 800; color: var(--yq-accent-strong); font-size: 12px; letter-spacing: 1px; }
   .yq-install-step h4 { margin: 5px 0 5px; font-size: .98em; color: var(--text); }
   .yq-install-step p { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.7; }
+  .yq-platforms { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .yq-platform { display: flex; align-items: center; gap: 9px; padding: 11px 12px; border-radius: 12px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: 0 6px 18px var(--shadow); text-decoration: none !important; color: var(--text); min-width: 0; }
+  .yq-platform .ico { width: 31px; height: 31px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 16px; background: var(--yq-soft); border: 1px solid var(--yq-line); flex-shrink: 0; }
+  .yq-platform .pname { font-weight: 700; font-size: 13px; line-height: 1.3; color: var(--text); }
+  .yq-platform .pstat { font-size: 10.5px; color: var(--text-3); margin-top: 2px; white-space: nowrap; }
+  .yq-platform .tag { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(148, 163, 184, .14); color: var(--text-2); white-space: nowrap; }
+  .yq-platform.on { border-color: var(--yq-line); }
+  .yq-platform.on .tag { background: var(--yq-soft); color: var(--yq-accent-strong); }
+  .yq-platform.on:hover { transform: translateY(-2px); }
+  .yq-platform.off { opacity: .86; cursor: default; }
   .yq-callout { margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: rgba(245, 158, 11, .09); border: 1px solid rgba(245, 158, 11, .30); color: #92400e; font-size: 13px; line-height: 1.75; }
   html.night .yq-callout { background: rgba(245, 158, 11, .12); color: #fcd34d; border-color: rgba(245, 158, 11, .30); }
   .yq-callout b { font-weight: 700; }
 
   /* ---------- Tutorial ---------- */
-  .yq-video-box { max-width: 860px; margin: 0 auto 20px; border-radius: 18px; overflow: hidden; background: #0b1424; border: 1px solid var(--glass-border); box-shadow: 0 16px 40px var(--shadow); aspect-ratio: 16 / 9; position: relative; }
+  .yq-video-box { max-width: 860px; margin: 0 auto 20px; border-radius: 18px; overflow: hidden; background: #10213a; border: 1px solid var(--glass-border); box-shadow: 0 16px 40px var(--shadow); aspect-ratio: 16 / 9; position: relative; }
   .yq-video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .yq-quick-card { max-width: 900px; margin: 0 auto 20px; padding: 20px 22px; border-radius: 16px; background: linear-gradient(135deg, rgba(252, 249, 242, .94), rgba(245, 239, 227, .88)); border: 1px solid rgba(59, 93, 143, .18); box-shadow: 0 12px 32px var(--shadow); }
+  .yq-quick-card .lead { margin: 0 0 10px; font-size: 15px; line-height: 1.85; font-weight: 650; color: #33465f; }
+  .yq-quick-card .lead b { color: #223f66; }
+  .yq-quick-card ul { margin: 0; padding-left: 19px; color: #4f5f74; font-size: 13.5px; line-height: 1.85; }
+  .yq-quick-card li { margin: 3px 0; }
+  .yq-quick-card li b { color: #223f66; }
+  html.night .yq-quick-card { background: linear-gradient(135deg, rgba(31, 52, 80, .82), rgba(24, 40, 62, .86)); border-color: rgba(160, 188, 225, .24); }
+  html.night .yq-quick-card .lead { color: #e2ebf6; }
+  html.night .yq-quick-card .lead b, html.night .yq-quick-card li b { color: #fbf7ee; }
+  html.night .yq-quick-card ul { color: #c4d4e8; }
   .yq-video-ph {
     position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 9px;
     background:
-      radial-gradient(520px 260px at 50% 30%, rgba(241, 145, 208, .22), transparent 70%),
-      linear-gradient(135deg, #1b102e, #2a1745 60%, #1b102e);
-    color: #f3e8ff; text-align: center; padding: 20px;
+      radial-gradient(520px 260px at 50% 30%, rgba(108, 146, 196, .26), transparent 70%),
+      linear-gradient(135deg, #14263e, #1f3a5f 60%, #14263e);
+    color: #f1ede3; text-align: center; padding: 20px;
   }
-  .yq-video-ph .play { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 23px; color: #fff; background: linear-gradient(135deg, #f0abfc, #a678f0); box-shadow: 0 0 0 10px rgba(183, 148, 246, .13), 0 14px 30px rgba(124, 77, 224, .30); padding-left: 4px; }
-  .yq-video-ph h3 { margin: 6px 0 0; font-size: 1.2em; color: #faf5ff; font-weight: 700; }
-  .yq-video-ph p { margin: 0; font-size: 13px; color: #cbb8e8; line-height: 1.7; max-width: 440px; }
+  .yq-video-ph .play { width: 68px; height: 68px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 23px; color: #1f3a5f; background: linear-gradient(135deg, #fbf3e2, #d9c49e); box-shadow: 0 0 0 10px rgba(242, 223, 184, .12), 0 14px 30px rgba(9, 20, 38, .30); padding-left: 4px; }
+  .yq-video-ph h3 { margin: 6px 0 0; font-size: 1.2em; color: #fbf7ee; font-weight: 700; }
+  .yq-video-ph p { margin: 0; font-size: 13px; color: #c2d2e6; line-height: 1.7; max-width: 440px; }
   .yq-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 11px; }
   .yq-step { position: relative; background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 14px; padding: 15px 14px 14px; box-shadow: 0 8px 22px var(--shadow); }
   .yq-step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: var(--yq-soft); border: 1px solid var(--yq-line); color: var(--yq-accent-strong); font-family: Consolas, monospace; font-size: 12px; font-weight: 800; }
@@ -403,6 +423,7 @@
     .yq-hero-visual { margin-top: 6px; }
     .yq-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yq-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .yq-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yq-download-card { grid-template-columns: 1fr; }
     .yq-contact-card { grid-template-columns: 1fr; }
     .yq-install-grid { grid-template-columns: 1fr; }
@@ -457,7 +478,7 @@
             <div class="yq-phone-hint">连接状态正常 · 流量已保护</div>
           </div>
           <div class="yq-phone-card">
-            <div class="row"><span class="lbl">当前线路</span><span class="tag" style="font-size:9px;color:#f0b8df">延迟 42ms</span></div>
+            <div class="row"><span class="lbl">当前线路</span><span class="tag" style="font-size:9px;color:#e8d5ae">延迟 42ms</span></div>
             <div class="val" style="margin-top:4px"><span class="flag"></span>新加坡01 · VLESS / TLS</div>
           </div>
           <div class="yq-phone-stats">
@@ -573,8 +594,8 @@
   <section class="yq-section" id="download">
     <div class="yq-sec-head">
       <span class="yq-kicker">DOWNLOAD · APP 下载</span>
-      <h2>下载原始人加速器安卓版</h2>
-      <p>官方安装包，仅支持 Android 手机；下载前请认准文件名和 SHA-256 校验值。</p>
+      <h2>下载原始人加速器</h2>
+      <p>目前支持 Android 手机；iOS / Windows / Linux 待开发中。下载前请认准文件名和 SHA-256 校验值。</p>
     </div>
     <div class="yq-download-card">
       <div class="yq-dl-info">
@@ -595,6 +616,28 @@
         <a class="yq-btn primary big" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.0/Yuanqiren-1.3.0-android.apk" target="_blank" rel="noopener">⬇ 立即下载 APK</a>
         <a class="yq-btn outline" href="https://github.com/Long-J1/Long-J1.github.io/releases" target="_blank" rel="noopener">历史版本 / GitHub Releases</a>
         <div class="small">下载遇到问题？<a href="#faq">先看常见问题</a> · <a href="#contact">联系我们</a></div>
+      </div>
+    </div>
+    <div class="yq-platforms">
+      <a class="yq-platform on" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.0/Yuanqiren-1.3.0-android.apk" target="_blank" rel="noopener">
+        <span class="ico">🤖</span>
+        <div><div class="pname">Android</div><div class="pstat">v1.3.0 · Android 7.0 及以上</div></div>
+        <span class="tag">已发布</span>
+      </a>
+      <div class="yq-platform off">
+        <span class="ico">🍎</span>
+        <div><div class="pname">iOS</div><div class="pstat">iPhone / iPad</div></div>
+        <span class="tag">待开发中</span>
+      </div>
+      <div class="yq-platform off">
+        <span class="ico">🖥️</span>
+        <div><div class="pname">Windows</div><div class="pstat">Windows 10 / 11</div></div>
+        <span class="tag">待开发中</span>
+      </div>
+      <div class="yq-platform off">
+        <span class="ico">🐧</span>
+        <div><div class="pname">Linux</div><div class="pstat">桌面版</div></div>
+        <span class="tag">待开发中</span>
       </div>
     </div>
     <div class="yq-install-grid">
@@ -625,17 +668,19 @@
     <div class="yq-sec-head">
       <span class="yq-kicker">GUIDE · 使用教程</span>
       <h2>几步就能用起来</h2>
-      <p>第一次使用照着下面做就行；视频教程制作完成后会放在这里。</p>
+      <p>第一次使用照着下面做就行，简单几步就能用起来。</p>
     </div>
-    <div class="yq-video-box">
-      
-        <div class="yq-video-ph">
-          <span class="play">▶</span>
-          <h3>教程视频即将上线</h3>
-          <p>视频制作中，先按下面 5 步图文操作；上线后会自动显示在这里。</p>
-        </div>
-      
+    
+    <div class="yq-quick-card">
+      <p class="lead">简单说：<b>下载安装</b> → <b>注册账号</b>（保存恢复码）→ <b>选线路点连接</b> → <b>充值页选套餐下单</b> → <b>微信扫码付款并备注订单码</b> → 几秒自动到账。</p>
+      <ul>
+        <li><b>新用户：</b>打开 App →「账号与登录」→ 注册；恢复码只显示一次，请先保存好。</li>
+        <li><b>旧激活码用户：</b>升级后直接继续原来的「充值 / 我的账号」流程，流量、有效期和订单记录不会丢。</li>
+        <li><b>付款时：</b>金额按页面套餐价，备注填当前订单码；付款后一般几秒到十几秒自动到账。</li>
+        <li><b>没自动到账：</b>保留订单码和支付截图，拉到页面最下面「联系我们」反馈。</li>
+      </ul>
     </div>
+    
     <div class="yq-steps">
       
       <div class="yq-step">
@@ -685,8 +730,8 @@
     <div class="yq-faq-list">
       
       <details class="yq-faq" open>
-        <summary>支持哪些手机？</summary>
-        <div class="yq-faq-a">支持 Android 7.0 及以上的安卓手机。目前没有 iPhone / iOS 版本，苹果手机暂不支持。</div>
+        <summary>支持哪些手机和系统？</summary>
+        <div class="yq-faq-a">目前正式支持 Android 7.0 及以上的安卓手机。iOS、Windows、Linux 版本均在待开发中，后续进展会更新在本页面。</div>
       </details>
       
       <details class="yq-faq">
