@@ -350,6 +350,23 @@
   .yq-platform.on .tag { background: var(--yq-soft); color: var(--yq-accent-strong); }
   .yq-platform.on:hover { transform: translateY(-2px); }
   .yq-platform.off { opacity: .86; cursor: default; }
+  .yq-intent { margin-top: 14px; padding: 16px 18px; border-radius: 16px; background: var(--glass-strong); border: 1px solid var(--glass-border); box-shadow: 0 8px 24px var(--shadow); }
+  .yq-intent-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 11px; }
+  .yq-intent-head h3 { margin: 0; font-size: 1em; color: var(--text); }
+  .yq-intent-head p { margin: 0; color: var(--text-3); font-size: 12px; line-height: 1.6; }
+  .yq-intent-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .yq-intent-btn { display: flex; align-items: center; gap: 9px; padding: 11px 13px; border-radius: 12px; border: 1px solid var(--yq-line); background: var(--yq-soft); color: var(--text); cursor: pointer; text-align: left; font-family: inherit; transition: transform .2s ease, box-shadow .2s ease, background .2s ease; min-width: 0; }
+  .yq-intent-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 24px var(--shadow); background: var(--glass-strong); }
+  .yq-intent-btn .ico { width: 30px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 15px; background: var(--glass-strong); border: 1px solid var(--yq-line); flex-shrink: 0; }
+  .yq-intent-btn .txt { min-width: 0; }
+  .yq-intent-btn .name { display: block; font-weight: 700; font-size: 13px; color: var(--text); line-height: 1.35; }
+  .yq-intent-btn .sub { display: block; font-size: 10.5px; color: var(--text-3); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .yq-intent-btn .cnt { margin-left: auto; text-align: right; flex-shrink: 0; }
+  .yq-intent-btn .cnt-num { display: block; font-weight: 800; font-size: 18px; line-height: 1.1; color: var(--yq-accent-strong); }
+  .yq-intent-btn .cnt small { display: block; font-size: 10px; color: var(--text-3); margin-top: 2px; font-weight: 600; }
+  .yq-intent-btn.voted { border-color: var(--yq-accent-strong); background: var(--glass-strong); }
+  .yq-intent-btn.voted .sub { color: var(--yq-accent-strong); font-weight: 600; }
+  .yq-intent-tip { margin: 10px 0 0; font-size: 12px; color: var(--text-3); line-height: 1.6; min-height: 18px; }
   .yq-callout { margin-top: 14px; display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: rgba(245, 158, 11, .09); border: 1px solid rgba(245, 158, 11, .30); color: #92400e; font-size: 13px; line-height: 1.75; }
   html.night .yq-callout { background: rgba(245, 158, 11, .12); color: #fcd34d; border-color: rgba(245, 158, 11, .30); }
   .yq-callout b { font-weight: 700; }
@@ -437,7 +454,7 @@
     .yq-cta .yq-btn { width: 100%; }
     .yq-hero-meta { gap: 6px 12px; font-size: 12px; }
     .yq-phone { width: 222px; }
-    .yq-features, .yq-plans, .yq-steps { grid-template-columns: 1fr; }
+    .yq-features, .yq-plans, .yq-steps, .yq-intent-grid { grid-template-columns: 1fr; }
     .yq-section { margin: 28px 0; }
     .yq-sec-head h2, .yq-section h2.yq-h2 { font-size: 1.42em; }
     .yq-download-card, .yq-contact-card { padding: 18px; border-radius: 16px; }
@@ -639,6 +656,30 @@
         <div><div class="pname">Linux</div><div class="pstat">桌面版</div></div>
         <span class="tag">待开发中</span>
       </div>
+    </div>
+    <div class="yq-intent" id="intent">
+      <div class="yq-intent-head">
+        <h3>你想先用哪个平台？</h3>
+        <p>点一下投票 —— 人数多的平台优先开发（匿名统计，不收集个人信息）</p>
+      </div>
+      <div class="yq-intent-grid">
+        <button type="button" class="yq-intent-btn" data-platform="windows" data-name="Windows 版">
+          <span class="ico">🖥️</span>
+          <span class="txt"><span class="name">Windows 版</span><span class="sub">点一下，告诉我你想要</span></span>
+          <span class="cnt"><span class="cnt-num" data-count="windows">—</span><small>人想要</small></span>
+        </button>
+        <button type="button" class="yq-intent-btn" data-platform="ios" data-name="iOS 版">
+          <span class="ico">🍎</span>
+          <span class="txt"><span class="name">iOS 版</span><span class="sub">点一下，告诉我你想要</span></span>
+          <span class="cnt"><span class="cnt-num" data-count="ios">—</span><small>人想要</small></span>
+        </button>
+        <button type="button" class="yq-intent-btn" data-platform="linux" data-name="Linux 版">
+          <span class="ico">🐧</span>
+          <span class="txt"><span class="name">Linux 版</span><span class="sub">点一下，告诉我你想要</span></span>
+          <span class="cnt"><span class="cnt-num" data-count="linux">—</span><small>人想要</small></span>
+        </button>
+      </div>
+      <p class="yq-intent-tip" id="yqIntentTip">正在读取意向票数…</p>
     </div>
     <div class="yq-install-grid">
       <div class="yq-install-step">
@@ -880,6 +921,69 @@
     }
   });
   if (clearBtn) clearBtn.addEventListener('click', function () { ta.value = ''; ta.focus(); say('已清空'); });
+})();
+</script>
+<script>
+(function () {
+  // 平台意向投票：匿名计数（外部计数器，首次初始化值为 1，展示时减 1）
+  var NS = 'long-j1-yuanqiren-2026';
+  var BASE = 'https://abacus.jasoncameron.dev';
+  var votedKey = 'yq_platform_intent_voted_2026';
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.yq-intent-btn'));
+  var tip = document.getElementById('yqIntentTip');
+  if (!buttons.length) return;
+  function setTip(t) { if (tip) tip.textContent = t; }
+  function getVoted() { try { return localStorage.getItem(votedKey) || ''; } catch (e) { return ''; } }
+  function setVoted(p) { try { localStorage.setItem(votedKey, p); } catch (e) {} }
+  function countEl(p) { return document.querySelector('.cnt-num[data-count="' + p + '"]'); }
+  function paintCount(p, value) {
+    var el = countEl(p); if (!el) return;
+    var n = Math.max(0, Number(value) - 1);
+    el.textContent = isFinite(n) ? String(n) : '—';
+  }
+  function paintVoted(voted) {
+    buttons.forEach(function (b) {
+      var on = b.getAttribute('data-platform') === voted;
+      b.classList.toggle('voted', on);
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var sub = b.querySelector('.sub');
+      if (sub) sub.textContent = on ? '已投票，感谢反馈' : '点一下，告诉我你想要';
+    });
+  }
+  function loadCount(p) {
+    return fetch(BASE + '/get/' + NS + '/' + p, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { if (j && typeof j.value === 'number') paintCount(p, j.value); })
+      .catch(function () {});
+  }
+  function loadAllCounts() {
+    buttons.forEach(function (b) { loadCount(b.getAttribute('data-platform')); });
+  }
+  var voted = getVoted();
+  paintVoted(voted);
+  loadAllCounts();
+  setTimeout(function () { if (tip && tip.textContent.indexOf('正在读取') === 0) setTip('匿名统计，只记录点选次数，不收集个人信息；人数多的平台优先开发。'); }, 1200);
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var p = btn.getAttribute('data-platform');
+      var name = btn.getAttribute('data-name') || p;
+      if (getVoted()) { setTip('你已经投过票啦～ 感谢反馈！'); return; }
+      setTip('正在记录…');
+      fetch(BASE + '/hit/' + NS + '/' + p, { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
+        .then(function (j) {
+          if (j && typeof j.value === 'number') paintCount(p, j.value);
+          setVoted(p); paintVoted(p);
+          setTip('已记录：你投了「' + name + '」！人数多的平台会优先开发，感谢反馈。');
+          if (window._hmt) { try { _hmt.push(['_trackEvent', 'yuanqiren-platform-intent', 'vote', p]); } catch (e) {} }
+        })
+        .catch(function () {
+          setVoted(p); paintVoted(p);
+          setTip('收到！你选了「' + name + '」，统计服务暂时连不上，已先在本机记下并用站点统计记录。');
+          if (window._hmt) { try { _hmt.push(['_trackEvent', 'yuanqiren-platform-intent', 'vote-offline', p]); } catch (e) {} }
+        });
+    });
+  });
 })();
 </script>
 </section>
