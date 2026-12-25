@@ -660,7 +660,7 @@
     <div class="yq-intent" id="intent">
       <div class="yq-intent-head">
         <h3>你想先用哪个平台？</h3>
-        <p>点一下投票 —— 人数多的平台优先开发（匿名统计，不收集个人信息）</p>
+        <p>点一下投票 —— 人数多的平台优先开发（匿名投票 · 票数自动刷新）</p>
       </div>
       <div class="yq-intent-grid">
         <button type="button" class="yq-intent-btn" data-platform="windows" data-name="Windows 版">
@@ -962,7 +962,9 @@
   var voted = getVoted();
   paintVoted(voted);
   loadAllCounts();
-  setTimeout(function () { if (tip && tip.textContent.indexOf('正在读取') === 0) setTip('匿名统计，只记录点选次数，不收集个人信息；人数多的平台优先开发。'); }, 1200);
+  setTimeout(function () { if (tip && tip.textContent.indexOf('正在读取') === 0) setTip('匿名投票：只记录点选次数，不收集个人信息；票数每 10 秒自动刷新。'); }, 1200);
+  setInterval(function () { if (!document.hidden) loadAllCounts(); }, 10000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadAllCounts(); });
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
       var p = btn.getAttribute('data-platform');
