@@ -1,0 +1,479 @@
+/* ============================================================
+   Personal AI 官网皮肤 · 紫粉毛玻璃版
+   手法借鉴（毛玻璃/氛围光/悬浮动效），代码全部手写。
+   日间 = 淡紫粉光海；夜间 = 深紫星空（html.night）
+   ============================================================ */
+
+/* ---------------- 设计变量 ---------------- */
+:root {
+  --bg-a: #f2e9fc;
+  --bg-b: #fdeaf5;
+  --bg-c: #fff9fc;
+  --text: #3d3355;
+  --text-2: #6f6590;
+  --text-3: #9790ab;
+  --accent: #9061e0;
+  --grad: linear-gradient(135deg, #a678f0, #f191d0);
+  --glass: rgba(255, 255, 255, .62);
+  --glass-strong: rgba(255, 255, 255, .82);
+  --glass-border: rgba(255, 255, 255, .85);
+  --shadow: rgba(122, 84, 186, .14);
+  --shadow-deep: rgba(122, 84, 186, .22);
+  --line: rgba(150, 110, 220, .18);
+  --blob-1: rgba(166, 120, 240, .30);
+  --blob-2: rgba(241, 145, 208, .26);
+  --blob-3: rgba(196, 181, 253, .36);
+  --star-op: 0;
+  --petal-op: .7;
+  --hero-text: #31284a;
+  --hero-sub: #6a608a;
+}
+html.night {
+  --bg-a: #151024;
+  --bg-b: #1e1433;
+  --bg-c: #171129;
+  --text: #ece7f8;
+  --text-2: #b3a8d0;
+  --text-3: #8d82ad;
+  --accent: #b794f6;
+  --grad: linear-gradient(135deg, #8b5cf6, #ec7ed0);
+  --glass: rgba(46, 36, 76, .55);
+  --glass-strong: rgba(40, 32, 66, .82);
+  --glass-border: rgba(255, 255, 255, .10);
+  --shadow: rgba(0, 0, 0, .38);
+  --shadow-deep: rgba(0, 0, 0, .5);
+  --line: rgba(183, 148, 246, .24);
+  --blob-1: rgba(139, 92, 246, .30);
+  --blob-2: rgba(236, 72, 153, .20);
+  --blob-3: rgba(99, 102, 241, .28);
+  --star-op: 1;
+  --petal-op: .3;
+  --hero-text: #f4efff;
+  --hero-sub: #c3b8e2;
+}
+
+/* ---------------- 背景氛围层（固定画布） ---------------- */
+.pai-aura {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(165deg, var(--bg-a) 0%, var(--bg-b) 48%, var(--bg-c) 100%);
+  transition: background .6s ease;
+}
+.pai-aura .blob { position: absolute; border-radius: 50%; transition: background .6s ease; }
+.pai-aura .b1 {
+  width: 58vw; height: 46vw; left: -16vw; top: -18vw;
+  background: radial-gradient(closest-side, var(--blob-1), transparent 72%);
+  animation: pai-drift1 38s ease-in-out infinite alternate;
+}
+.pai-aura .b2 {
+  width: 52vw; height: 42vw; right: -14vw; top: -12vw;
+  background: radial-gradient(closest-side, var(--blob-2), transparent 72%);
+  animation: pai-drift2 46s ease-in-out infinite alternate;
+}
+.pai-aura .b3 {
+  width: 46vw; height: 40vw; left: 8vw; bottom: -20vw;
+  background: radial-gradient(closest-side, var(--blob-3), transparent 72%);
+  animation: pai-drift3 52s ease-in-out infinite alternate;
+}
+@keyframes pai-drift1 { to { transform: translate(7vw, 5vh) scale(1.14); } }
+@keyframes pai-drift2 { to { transform: translate(-6vw, 7vh) scale(1.10); } }
+@keyframes pai-drift3 { to { transform: translate(5vw, -6vh) scale(1.16); } }
+
+/* 飘落花瓣（日间主打，夜间淡出） */
+.pai-petal {
+  position: absolute;
+  top: -8vh;
+  width: 15px;
+  height: 15px;
+  opacity: var(--petal-op);
+  background: linear-gradient(135deg, #ffaed8, #f48fd0);
+  border-radius: 70% 12% 70% 12%;
+  animation: pai-fall linear infinite;
+  transition: opacity .6s;
+}
+@keyframes pai-fall {
+  0%   { transform: translateY(-6vh) rotate(0deg) translateX(0); }
+  25%  { transform: translateY(28vh) rotate(95deg) translateX(26px); }
+  50%  { transform: translateY(55vh) rotate(185deg) translateX(-14px); }
+  75%  { transform: translateY(82vh) rotate(275deg) translateX(22px); }
+  100% { transform: translateY(110vh) rotate(365deg) translateX(0); }
+}
+
+/* 星点（夜间显现，微微闪烁） */
+.pai-star {
+  position: absolute;
+  width: 2px; height: 2px;
+  border-radius: 50%;
+  background: #fff;
+  opacity: 0;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, .7);
+  transition: opacity .8s ease;
+  animation: pai-twinkle 3.4s ease-in-out infinite alternate;
+}
+html.night .pai-star { opacity: var(--star-op); }
+@keyframes pai-twinkle {
+  from { filter: brightness(.6); }
+  to   { filter: brightness(1.5); }
+}
+
+/* ---------------- 全站基调 ---------------- */
+/* landscape 的 #wrap 是 z-index:1 + #eee 实底，会盖死氛围层 → 透出来 */
+#wrap { background: transparent; }
+body {
+  color: var(--text);
+  transition: color .4s;
+}
+a { color: var(--accent); transition: color .2s, opacity .2s; }
+a:hover { color: var(--accent); opacity: .82; }
+::selection { background: rgba(166, 120, 240, .32); }
+html { scrollbar-color: #c4a8f0 transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: linear-gradient(#d3bdf7, #f5bfe0); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: linear-gradient(#c4a8f0, #eeaed8); }
+html.night ::-webkit-scrollbar-thumb { background: linear-gradient(#6d4fd0, #b656a0); }
+
+/* ---------------- 玻璃卡片（文章/组件/侧栏） ---------------- */
+.block,
+#sidebar .widget,
+.article {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 34px var(--shadow);
+  border-radius: 16px;
+  transition: transform .35s ease, box-shadow .35s ease, background .5s ease;
+}
+.block:hover,
+#sidebar .widget:hover,
+.article:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 44px var(--shadow-deep);
+}
+
+/* ---------------- 悬浮磨砂导航条 ---------------- */
+/* 压扁 landscape 的大 banner：全站改成紧凑导航条 */
+#header {
+  height: auto !important;
+  border-bottom: none;
+}
+#header::before, #header::after { display: none; }
+#banner { background: transparent !important; height: 0; }
+#header-outer { height: auto; }
+#header-title { display: none; }
+#main-nav, #sub-nav, .nav-icon, .main-nav-link { text-shadow: none; }
+
+#header-outer {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: var(--glass-strong);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 8px 28px var(--shadow);
+  transition: background .5s ease;
+}
+#logo {
+  background: var(--grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  font-weight: 800;
+  opacity: 1 !important;
+}
+.main-nav-link {
+  color: var(--text-2) !important;
+  position: relative;
+  padding-bottom: 3px;
+}
+.main-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%; bottom: -2px;
+  width: 0; height: 2.5px;
+  border-radius: 2px;
+  background: var(--grad);
+  transition: width .28s ease, left .28s ease;
+}
+.main-nav-link:hover::after { width: 100%; left: 0; }
+.main-nav-link:hover { color: var(--accent) !important; opacity: 1; }
+.nav-icon { color: var(--text-2) !important; }
+.nav-icon:hover { color: var(--accent) !important; }
+#sub-nav .fa-search:hover, .nav-search-btn:hover { opacity: .8; }
+
+/* ---------------- 按钮：渐变 + 光泽扫过 ---------------- */
+.pai-dl, a.pai-dl, .btn-grad {
+  background: var(--grad) !important;
+  color: #fff !important;
+  position: relative;
+  overflow: hidden;
+  border: none;
+}
+.pai-dl::after, a.pai-dl::after, .btn-grad::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -90%;
+  width: 55%; height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .45), transparent);
+  transform: skewX(-22deg);
+  transition: left .65s ease;
+}
+.pai-dl:hover, a.pai-dl:hover, .btn-grad:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px var(--shadow-deep);
+  opacity: 1;
+}
+.pai-dl:hover::after, a.pai-dl:hover::after, .btn-grad:hover::after { left: 140%; }
+
+/* ---------------- 播放器玻璃化 ---------------- */
+#bgm-bar {
+  background: var(--glass-strong);
+  backdrop-filter: blur(18px) saturate(1.3);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 10px 30px var(--shadow);
+  color: var(--text-2);
+  transition: background .5s ease;
+}
+#bgm-bar button { background: var(--grad); }
+#bgm-vol { accent-color: var(--accent); }
+
+/* 夜间模式下强制修正徽标（download 页是 inline style） */
+html.night .pai-badge {
+  background: rgba(166, 120, 240, .25) !important;
+  border-color: #b794f6 !important;
+  color: #d0bcf8 !important;
+}
+
+/* ---------------- 夜间切换按钮（位于导航条 sub-nav 内） ---------------- */
+#theme-toggle {
+  font-size: 16px;
+  transition: transform .3s ease;
+}
+#theme-toggle:hover { transform: rotate(20deg) scale(1.12); opacity: 1 !important; }
+
+/* ---------------- 文章内容细节 ---------------- */
+.article-inner h2 { color: var(--text); }
+.article-inner blockquote {
+  background: rgba(166, 120, 240, .08);
+  border-left-color: var(--accent);
+  color: var(--text-2);
+}
+html.night .article-inner blockquote { background: rgba(139, 92, 246, .14); }
+.article-inner code {
+  background: rgba(166, 120, 240, .13);
+  color: #7c4de0;
+}
+html.night .article-inner code {
+  background: rgba(183, 148, 246, .16);
+  color: #d0bcf8;
+}
+.article-inner hr { border-top: 1px dashed var(--line); }
+
+/* ---------------- 页脚微调 ---------------- */
+#footer {
+  background: linear-gradient(180deg, rgba(38, 30, 58, .96), #241d3a);
+  border-top: 1px solid var(--line);
+}
+#footer a { color: #cbb6f5; }
+#footer a:hover { color: #f0b8df; }
+#footer-info { color: #9d93ba; }
+#pai-uptime { letter-spacing: .5px; }
+
+/* ---------------- 移动端 ---------------- */
+@media (max-width: 768px) {
+  .pai-aura .b1, .pai-aura .b2, .pai-aura .b3 { width: 90vw; height: 80vw; }
+}
+
+/* ---------------- 手机抽屉 #mobile-nav ----------------
+   原主题靠 #wrap 的不透明底色盖住这个深色抽屉；换皮后 wrap 透明，
+   抽屉会透屏（黑块）。改为默认隐藏，仅手机断点 + 菜单打开时滑入。 */
+#mobile-nav { display: none; }
+@media screen and (max-width: 479px) {
+  #mobile-nav {
+    display: block;
+    transform: translateX(-100%);
+    transition: transform 0.2s ease-out;
+    box-shadow: 6px 0 24px rgba(30, 20, 55, .35);
+  }
+  #container.mobile-nav-on #mobile-nav { transform: translateX(0); }
+}
+
+
+/* ---------------- 使用反馈页（V0.5.5 新手入门层）----------------
+   只加表单所需的最少样式，配色全部沿用本站现有变量。 */
+.fb-wrap { margin: 14px 0 6px; }
+.fb-text {
+  width: 100%; box-sizing: border-box;
+  font-family: inherit; font-size: 15px; line-height: 1.7;
+  color: var(--ink, #2e3837);
+  background: rgba(255, 255, 255, .72);
+  border: 1px solid rgba(154, 127, 196, .28);
+  border-radius: 14px 18px 16px 20px;
+  padding: 14px 16px; resize: vertical;
+  transition: border-color .18s, box-shadow .18s;
+}
+.fb-text:focus {
+  outline: none; border-color: var(--rose, #d98aa5);
+  box-shadow: 0 0 0 4px rgba(154, 127, 196, .12);
+}
+.fb-text::placeholder { color: rgba(120, 120, 140, .55); }
+.fb-acts {
+  display: flex; gap: 10px; align-items: center;
+  flex-wrap: wrap; margin-top: 12px;
+}
+.fb-btn {
+  font-family: inherit; font-size: 14px; cursor: pointer;
+  padding: 9px 20px; border-radius: 999px;
+  border: 1px solid rgba(154, 127, 196, .3);
+  background: rgba(255, 255, 255, .7); color: inherit;
+  transition: transform .15s, background .2s, border-color .2s;
+}
+.fb-btn:hover { transform: translateY(-1px); border-color: var(--rose, #d98aa5); }
+.fb-btn.primary {
+  background: linear-gradient(120deg, var(--lilac, #9a7fc4), var(--rose, #d98aa5));
+  border-color: transparent; color: #fff;
+}
+.fb-btn.primary:hover { filter: brightness(1.06); }
+.fb-btn:active { transform: translateY(0); }
+.fb-tip { font-size: 13px; opacity: .8; }
+.fb-tip.ok { color: #6f9e7a; }
+.fb-tip.err { color: #c26a5e; }
+
+/* 表格在新手文档里出现得少，但别让它撑破手机屏 */
+.article table { display: block; overflow-x: auto; max-width: 100%; }
+/* 代码块：Hexo 的高亮把每个围栏代码块渲染成 <figure><table>（左侧是行号槽）。
+   上面那条 .article table 会连带命中它们——那属于误伤。这里显式接管：
+   · table 恢复 table 布局，且 max-width:none（否则会被 .article table 的
+     max-width:100% 挤窄，长路径被压成多行）；
+   · 滚动交给外层 figure，页面本身不产生横向滚动条。 */
+.article figure.highlight { max-width: 100%; overflow-x: auto; }
+.article figure.highlight table { display: table; max-width: none; width: auto; }
+
+/* 手机上标题别太大，正文别太挤 */
+@media screen and (max-width: 479px) {
+  .fb-text { font-size: 15px; padding: 12px 13px; border-radius: 12px 15px 13px 16px; }
+  .fb-btn { flex: 1 1 auto; text-align: center; padding: 10px 14px; }
+  .fb-acts { gap: 8px; }
+}
+
+/* ---------------- 反馈页顶部区（V0.5.5）---------------- */
+.fb-open {
+  border: 1px solid rgba(154, 127, 196, .28);
+  border-radius: 18px 22px 20px 24px;
+  background: linear-gradient(135deg, rgba(154,127,196,.10), rgba(217,138,165,.08));
+  padding: 22px 24px; margin: 18px 0 26px;
+}
+.fb-open-lead { margin: 0 0 6px; font-size: 1.18em; font-weight: 600; line-height: 1.6; }
+.fb-open-sub { margin: 0 0 18px; font-size: .95em; opacity: .78; line-height: 1.75; }
+.fb-open-acts { display: flex; gap: 10px; flex-wrap: wrap; }
+.fb-open-note {
+  margin: 14px 0 0; font-size: .86em; opacity: .72; line-height: 1.7;
+  padding-top: 12px; border-top: 1px dashed rgba(154,127,196,.3);
+}
+.fb-open .fb-btn { text-decoration: none; display: inline-block; }
+.fb-btn[disabled] { opacity: .45; cursor: not-allowed; transform: none; }
+.fb-btn[disabled]:hover { transform: none; border-color: rgba(154,197,196,.3); }
+
+@media screen and (max-width: 479px) {
+  .fb-open { padding: 18px 16px; border-radius: 14px 17px 15px 19px; }
+  .fb-open-lead { font-size: 1.1em; }
+  .fb-open-acts .fb-btn { flex: 1 1 auto; text-align: center; }
+}
+
+
+/* ---------------- 产品理念页（V0.5.5）----------------
+   目标：让文字本身成为主体。大留白、窄行宽、无卡片、无动画。
+   刻意不给 h2 加左边框、不给段落加卡片——那些是信息流页的做法，
+   这一页要像一篇长文，不像产品列表。 */
+.article-type-about .article-inner { max-width: 100%; }
+
+.pai-ab { font-size: 1.04em; line-height: 1.95; color: var(--text-1); }
+.pai-ab .article-entry { max-width: 44em; margin: 0 auto; }
+
+/* 页眉：标题 + 一句 eyebrow，克制 */
+.pai-ab .article-header { margin-bottom: 8px; }
+.ab-eyebrow {
+  letter-spacing: .28em; font-size: .74em; text-transform: uppercase;
+  color: var(--accent); opacity: .8; margin: 4px 0 0; font-weight: 600;
+}
+
+/* 两个大标题是文章的两个「段落起点」，视觉上要比章节标题更大 */
+.pai-ab .article-entry h1 {
+  font-size: 1.92em; line-height: 1.5; font-weight: 700;
+  margin: 1.5em 0 .7em; letter-spacing: .5px; color: var(--text-1);
+}
+.pai-ab .article-entry h1:first-of-type { margin-top: .4em; }
+
+/* 章节标题：小号、留白大，不抢正文 */
+.pai-ab .article-entry h2 {
+  font-size: 1.16em; font-weight: 600; color: var(--accent);
+  margin: 2.6em 0 .9em; padding: 0; border: 0; line-height: 1.6;
+}
+.pai-ab .article-entry h3 {
+  font-size: 1em; font-weight: 600; color: var(--text-1);
+  margin: 2.2em 0 .6em;
+}
+
+/* 正文与段落节奏 */
+.pai-ab .article-entry p { margin: 0 0 1.15em; line-height: 1.95; }
+.pai-ab .article-entry strong { font-weight: 700; color: var(--text-1); }
+
+/* 引用块：这是全文最常见的元素，必须待得住 */
+.pai-ab .article-entry blockquote {
+  margin: 1.5em 0; padding: .1em 0 .1em 1.15em;
+  border-left: 3px solid var(--accent);
+  color: var(--text-2); font-size: 1.02em;
+}
+.pai-ab .article-entry blockquote p { margin: 0 0 .5em; }
+.pai-ab .article-entry blockquote p:last-child { margin-bottom: 0; }
+
+/* 柔和分割线 */
+.pai-ab .article-entry hr {
+  border: 0; height: 1px; margin: 3em auto; width: 34%;
+  background: linear-gradient(90deg, transparent, var(--glass-border) 22%,
+              var(--glass-border) 78%, transparent);
+}
+
+/* 结尾那句：略大一点，让它落下来 */
+.pai-ab .article-entry h3 + p { margin-bottom: .9em; }
+.pai-ab .article-entry em { color: var(--text-2); }
+
+/* 页尾 CTA：读完了该干嘛 */
+.pai-ab-foot {
+  max-width: 44em; margin: 3.4em auto 0; padding-top: 1.8em;
+  border-top: 1px solid var(--glass-border);
+  display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+}
+.pai-ab-foot a {
+  padding: 12px 30px; border-radius: 999px; font-weight: 600; text-decoration: none !important;
+  border: 1px solid var(--glass-border); background: var(--glass-strong);
+  color: var(--accent) !important; transition: transform .25s, border-color .25s;
+}
+.pai-ab-foot a:hover { transform: translateY(-2px); border-color: var(--accent); }
+.pai-ab-foot a.pai-ab-primary {
+  background: var(--grad); color: #fff !important; border-color: transparent;
+  box-shadow: 0 8px 22px var(--shadow-deep);
+}
+
+/* 移动端：标题不过大、行宽合适、引用不撑破 */
+@media screen and (max-width: 479px) {
+  .pai-ab { font-size: 1em; line-height: 1.9; }
+  .pai-ab .article-entry { max-width: 100%; }
+  /* 主题在 .outer 和 .article-entry 上各留了 20px 内边距，手机上等于左右
+     各浪费 40px —— 375px 屏只剩 20 字/行。理念页是自己排版的，把内层那层
+     去掉，外层 20px 保留（边距还得有，不然字会贴着屏幕边）。 */
+  .pai-ab .article-entry { padding-left: 0; padding-right: 0; }
+  .pai-ab .article-entry h1 { font-size: 1.42em; margin: 1.2em 0 .6em; }
+  .pai-ab .article-entry h2 { font-size: 1.08em; margin: 2.2em 0 .7em; }
+  .pai-ab .article-entry p { margin-bottom: 1em; }
+  .pai-ab .article-entry blockquote { padding-left: .9em; font-size: 1em; }
+  .pai-ab .article-entry hr { margin: 2.4em auto; width: 44%; }
+  .pai-ab-foot { flex-direction: column; margin-top: 2.6em; }
+  .pai-ab-foot a { text-align: center; }
+}
