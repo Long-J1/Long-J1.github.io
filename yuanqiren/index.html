@@ -413,6 +413,22 @@
   .yq-beginner-item li b { color: var(--text); font-weight: 650; }
   .yq-beginner-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--text-2); font-size: 12.5px; line-height: 1.85; }
   .yq-beginner-note b { color: var(--text); }
+  .yq-sites { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .yq-site-card { background: rgba(252, 249, 242, .72); border: 1px solid rgba(59, 93, 143, .14); border-radius: 14px; padding: 14px 15px; }
+  html.night .yq-site-card { background: rgba(29, 46, 72, .55); border-color: rgba(160, 188, 225, .18); }
+  .yq-site-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .yq-site-head .ico { font-size: 18px; line-height: 1; }
+  .yq-site-head h4 { margin: 0; font-size: 1em; color: var(--text); line-height: 1.4; }
+  .yq-site-head a { margin-left: auto; font-size: 11.5px; font-weight: 650; color: var(--yq-accent-strong) !important; text-decoration: none !important; border: 1px solid var(--yq-line); background: var(--yq-soft); border-radius: 999px; padding: 2px 9px; white-space: nowrap; }
+  .yq-site-head a:hover { background: var(--glass-strong); }
+  .yq-site-card p { margin: 4px 0 0; font-size: 12.8px; line-height: 1.75; color: var(--text-2); }
+  .yq-site-card p b { color: var(--text); font-weight: 650; }
+  .yq-site-card.warn { border-color: rgba(245, 158, 11, .35); background: rgba(255, 251, 235, .75); }
+  html.night .yq-site-card.warn { background: rgba(76, 58, 16, .35); border-color: rgba(245, 158, 11, .35); }
+  .yq-site-card.warn .yq-site-note { color: #92400e; }
+  html.night .yq-site-card.warn .yq-site-note { color: #fcd34d; }
+  .yq-more-links { margin: 14px 0 0; color: var(--text-2); font-size: 12.5px; line-height: 1.9; }
+  .yq-more-links a { color: var(--yq-accent-strong); text-decoration: none; font-weight: 600; }
 
   /* ---------- FAQ ---------- */
   .yq-faq-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
@@ -469,7 +485,7 @@
     .yq-cta .yq-btn { width: 100%; }
     .yq-hero-meta { gap: 6px 12px; font-size: 12px; }
     .yq-phone { width: 222px; }
-    .yq-features, .yq-plans, .yq-steps, .yq-beginner-grid, .yq-intent-grid { grid-template-columns: 1fr; }
+    .yq-features, .yq-plans, .yq-steps, .yq-beginner-grid, .yq-sites, .yq-intent-grid { grid-template-columns: 1fr; }
     .yq-section { margin: 28px 0; }
     .yq-beginner-card { padding: 17px 16px; }
     .yq-sec-head h2, .yq-section h2.yq-h2 { font-size: 1.42em; }
@@ -485,17 +501,17 @@
   <!-- ================= HERO ================= -->
   <section class="yq-hero">
     <div class="yq-hero-copy">
-      <span class="yq-eyebrow"><span class="dot"></span>Android 新版 v1.3.1 已发布 · 付款自动到账</span>
+      <span class="yq-eyebrow"><span class="dot"></span>Android 新版 v1.3.2 已发布 · 付款自动到账</span>
       <h1>原始人<span>加速器</span></h1>
       <p class="yq-hero-tag">简单、稳定、可自助充值的安卓网络加速工具</p>
       <p class="yq-hero-lead">一键连接、多条线路可选、套餐价格透明；支持扫码付款自动加流量，账号设备绑定更安全。旧激活码继续兼容，升级不丢流量和有效期。</p>
       <div class="yq-cta">
-        <a class="yq-btn primary big" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.1/Yuanqiren-1.3.1-android.apk" target="_blank" rel="noopener">⬇ 下载安卓版 APK</a>
+        <a class="yq-btn primary big" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.2/Yuanqiren-1.3.2-android.apk" target="_blank" rel="noopener">⬇ 下载安卓版 APK</a>
         <a class="yq-btn ghost" href="#tutorial">查看使用教程</a>
         <a class="yq-btn ghost" href="#faq">常见问题</a>
       </div>
       <div class="yq-hero-meta">
-        <span><b>版本</b> v1.3.1</span>
+        <span><b>版本</b> v1.3.2</span>
         <span><b>大小</b> 34.6 MB</span>
         <span><b>系统</b> Android 7.0 及以上</span>
         <span><b>更新</b> 2026-12-26</span>
@@ -505,7 +521,7 @@
       <div class="yq-phone">
         <div class="yq-phone-screen">
           <div class="yq-phone-status"><span>9:41</span><span class="sig">▮▮▮ ᯤ ▰</span></div>
-          <div class="yq-phone-appbar"><span class="name"><span class="logo">原</span>原始人加速器</span><span class="ver">v1.3.1</span></div>
+          <div class="yq-phone-appbar"><span class="name"><span class="logo">原</span>原始人加速器</span><span class="ver">v1.3.2</span></div>
           <div class="yq-phone-orb-wrap">
             <div class="yq-phone-orb"><span class="yq-phone-orb-ico">⏻</span>已连接<small>点击断开</small></div>
             <div class="yq-phone-hint">连接状态正常 · 流量已保护</div>
@@ -632,29 +648,29 @@
     </div>
     <div class="yq-download-card">
       <div class="yq-dl-info">
-        <span class="yq-dl-badge">● 当前版本 v1.3.1 · Android</span>
+        <span class="yq-dl-badge">● 当前版本 v1.3.2 · Android</span>
         <h3>原始人加速器</h3>
         <div class="yq-dl-meta">
           <span class="yq-chip">📦 34.6 MB</span>
           <span class="yq-chip">🤖 Android 7.0 及以上</span>
           <span class="yq-chip">🗓 更新于 2026-12-26</span>
         </div>
-        <div class="yq-file">安装包文件：<code>原始人加速器_1.3.1.apk</code></div>
+        <div class="yq-file">安装包文件：<code>原始人加速器_1.3.2.apk</code></div>
         <div class="yq-hash-row">
-          <div class="yq-hash">SHA-256：89fe2c6c3fac66947001dff7303ed46f4b807320b7739b24d5724fe785d958d7</div>
-          <button type="button" class="yq-copy-btn" id="yqCopyHash" data-hash="89fe2c6c3fac66947001dff7303ed46f4b807320b7739b24d5724fe785d958d7">复制校验值</button>
+          <div class="yq-hash">SHA-256：337cb023beecdfffa9985d55307b24258de294fa8f705d61bc35b5f49cf22039</div>
+          <button type="button" class="yq-copy-btn" id="yqCopyHash" data-hash="337cb023beecdfffa9985d55307b24258de294fa8f705d61bc35b5f49cf22039">复制校验值</button>
         </div>
       </div>
       <div class="yq-dl-action">
-        <a class="yq-btn primary big" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.1/Yuanqiren-1.3.1-android.apk" target="_blank" rel="noopener">⬇ 立即下载 APK</a>
+        <a class="yq-btn primary big" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.2/Yuanqiren-1.3.2-android.apk" target="_blank" rel="noopener">⬇ 立即下载 APK</a>
         <a class="yq-btn outline" href="https://github.com/Long-J1/Long-J1.github.io/releases" target="_blank" rel="noopener">历史版本 / GitHub Releases</a>
         <div class="small">下载遇到问题？<a href="#faq">先看常见问题</a> · <a href="#contact">联系我们</a></div>
       </div>
     </div>
     <div class="yq-platforms">
-      <a class="yq-platform on" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.1/Yuanqiren-1.3.1-android.apk" target="_blank" rel="noopener">
+      <a class="yq-platform on" href="https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.3.2/Yuanqiren-1.3.2-android.apk" target="_blank" rel="noopener">
         <span class="ico">🤖</span>
-        <div><div class="pname">Android</div><div class="pstat">v1.3.1 · Android 7.0 及以上</div></div>
+        <div><div class="pname">Android</div><div class="pstat">v1.3.2 · Android 7.0 及以上</div></div>
         <span class="tag">已发布</span>
       </a>
       <div class="yq-platform off">
@@ -775,80 +791,65 @@
       <div class="yq-beginner-card">
         <h3>🌏 小白入门导航：连上之后能玩什么？</h3>
         <p class="yq-beginner-lead">很多人第一次连上后不知道该打开什么。先用浏览器访问 <b>google.com</b> 或 <b>youtube.com</b>：能正常打开就说明线路生效了；打不开先换一条低延迟线路再试。下面是常用的国外网站和 App，按兴趣挑着用就行（部分服务需要注册账号、验证手机号或有地区限制，以实际服务规则为准）。</p>
-        <div class="yq-beginner-grid">
-          <div class="yq-beginner-item">
-            <h4>🔍 搜索与百科</h4>
-            <ul>
-              <li><b>Google</b>：最常用的搜索、翻译、地图</li>
-              <li><b>Bing 国际版</b>：备用搜索</li>
-              <li><b>Wikipedia</b>：维基百科，查资料很方便</li>
-            </ul>
+        <div class="yq-sites">
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🎵</span><h4>TikTok 国际版</h4><a href="https://www.tiktok.com" target="_blank" rel="noopener">tiktok.com ↗</a></div>
+            <p><b>干什么用：</b>海外版抖音，刷短视频、看直播、听热门音乐，内容和国内版不一样。</p>
+            <p class="yq-site-note"><b>注意事项：</b>部分地区/内容需要登录或切换地区；短视频很耗流量，20G 套餐别一直刷高清；不要轻信视频里的投资、兼职和陌生链接。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>🎬 视频与影视</h4>
-            <ul>
-              <li><b>YouTube</b>：教程、音乐、科技、纪录片都有</li>
-              <li><b>Netflix / Disney+ / Prime Video</b>：海外影视（多需订阅/地区账号）</li>
-              <li><b>Twitch</b>：游戏直播</li>
-              <li><b>TikTok 国际版</b>：短视频</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">▶️</span><h4>YouTube</h4><a href="https://www.youtube.com" target="_blank" rel="noopener">youtube.com ↗</a></div>
+            <p><b>干什么用：</b>全球最大的视频网站，教程、音乐、科技测评、纪录片、国外博主内容都能看，也能搜到很多学习资料。</p>
+            <p class="yq-site-note"><b>注意事项：</b>高清视频 1 小时大约 0.7～3 GB 流量，注意套餐余量；部分视频有地区/年龄限制；记得关闭自动播放和自动高清。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>💬 社交与社区</h4>
-            <ul>
-              <li><b>X（原 Twitter）</b>：资讯、科技、行业动态</li>
-              <li><b>Instagram / Threads</b>：图片与生活分享</li>
-              <li><b>Reddit</b>：按兴趣分区的英文论坛</li>
-              <li><b>Discord / Telegram</b>：群组和兴趣社区</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🎬</span><h4>Netflix（网飞）</h4><a href="https://www.netflix.com" target="_blank" rel="noopener">netflix.com ↗</a></div>
+            <p><b>干什么用：</b>海外影视流媒体平台，看美剧、电影、纪录片和自制剧，支持多语言字幕。</p>
+            <p class="yq-site-note"><b>注意事项：</b>需要订阅会员（按月付费），不同地区片库不同，部分内容受地区版权限制；对线路速度和稳定性要求较高，建议先用低延迟线路测试；注意账号共享和支付安全。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>🤖 AI 工具</h4>
-            <ul>
-              <li><b>ChatGPT</b>：chatgpt.com</li>
-              <li><b>Claude</b>：claude.ai</li>
-              <li><b>Gemini</b>：gemini.google.com</li>
-              <li><b>Perplexity</b>：AI 搜索与资料整理</li>
-              <li><b>Hugging Face</b>：开源模型与 AI 工具</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">✈️</span><h4>Telegram（纸飞机）</h4><a href="https://telegram.org" target="_blank" rel="noopener">telegram.org ↗</a></div>
+            <p><b>干什么用：</b>主打隐私和速度的聊天软件，可以加群组、频道、机器人，很多技术/兴趣社区在用。</p>
+            <p class="yq-site-note"><b>注意事项：</b>不要随便点陌生人的链接、文件和“客服/中奖”消息，谨防诈骗和盗号；群组里禁止传播违法内容；注意当地法律法规，不要用他人账号或买卖账号。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>📚 学习与技术</h4>
-            <ul>
-              <li><b>Coursera / edX</b>：国外大学公开课</li>
-              <li><b>Khan Academy</b>：免费基础课程</li>
-              <li><b>freeCodeCamp</b>：免费学编程</li>
-              <li><b>GitHub / Stack Overflow</b>：代码与技术问答</li>
-              <li><b>arXiv / Google Scholar</b>：论文与学术搜索</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🐦</span><h4>X（推特 / Twitter）</h4><a href="https://x.com" target="_blank" rel="noopener">x.com ↗</a></div>
+            <p><b>干什么用：</b>全球资讯和社交平台，看新闻、科技动态、国外博主和行业讨论，也可以关注喜欢的创作者。</p>
+            <p class="yq-site-note"><b>注意事项：</b>假消息和冒充账号很多，看到“内幕/暴富/空投”先核实；不要随意授权第三方登录；注意保护个人资料和隐私。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>🎵 音乐与播客</h4>
-            <ul>
-              <li><b>Spotify</b>：海外音乐流媒体（部分地区需会员）</li>
-              <li><b>SoundCloud</b>：独立音乐人作品</li>
-              <li><b>YouTube Music</b>：MV 与歌单</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">📸</span><h4>Instagram</h4><a href="https://www.instagram.com" target="_blank" rel="noopener">instagram.com ↗</a></div>
+            <p><b>干什么用：</b>图片和短视频社交平台，国内外博主、明星、摄影、旅行、美食、潮流内容很多。</p>
+            <p class="yq-site-note"><b>注意事项：</b>部分功能/账号需要绑定手机号或邮箱；不要随意点击私信里的“合作/兼职”链接；注意隐私设置，不要公开发布身份证、住址、车票等个人信息。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>🛒 生活与出行</h4>
-            <ul>
-              <li><b>Amazon / eBay</b>：海外购物参考</li>
-              <li><b>Booking / Airbnb</b>：酒店与民宿查询</li>
-              <li><b>Google Maps / Earth</b>：国外地图与街景</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">👥</span><h4>Facebook（脸书）</h4><a href="https://www.facebook.com" target="_blank" rel="noopener">facebook.com ↗</a></div>
+            <p><b>干什么用：</b>全球社交平台，发帖、加好友、看群组、关注主页和活动，适合海外联系和兴趣社区。</p>
+            <p class="yq-site-note"><b>注意事项：</b>广告和诈骗不少，不要轻信陌生“客服/投资/借钱”消息；注册建议用常用邮箱并开启二次验证；注意隐私设置。</p>
           </div>
-          <div class="yq-beginner-item">
-            <h4>🎮 游戏与工具</h4>
-            <ul>
-              <li><b>Steam / Epic Games</b>：游戏平台与社区</li>
-              <li><b>Speedtest</b>：测速网站</li>
-              <li><b>WhatIsMyIP</b>：查看当前出口 IP/地区</li>
-              <li><b>Cloudflare</b>：网络工具与状态查询</li>
-            </ul>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🎧</span><h4>Spotify</h4><a href="https://www.spotify.com" target="_blank" rel="noopener">spotify.com ↗</a></div>
+            <p><b>干什么用：</b>海外音乐流媒体平台，听歌、歌单、播客，推荐算法不错，曲库以国际音乐为主。</p>
+            <p class="yq-site-note"><b>注意事项：</b>免费版有广告且功能受限，部分功能需要会员；注册可能需要对应地区账号/支付方式；注意账号安全，别用弱密码。</p>
+          </div>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🏆</span><h4>Twitch</h4><a href="https://www.twitch.tv" target="_blank" rel="noopener">twitch.tv ↗</a></div>
+            <p><b>干什么用：</b>海外游戏直播平台，看游戏直播、电竞比赛、聊天主持人（主播）和聊天室互动。</p>
+            <p class="yq-site-note"><b>注意事项：</b>直播比较吃网速和流量，建议用低延迟线路；部分频道需要订阅/关注；不要轻信直播间里的私聊广告和代充链接。</p>
+          </div>
+          <div class="yq-site-card">
+            <div class="yq-site-head"><span class="ico">🎮</span><h4>Steam</h4><a href="https://store.steampowered.com" target="_blank" rel="noopener">store.steampowered.com ↗</a></div>
+            <p><b>干什么用：</b>PC 游戏平台，买游戏、看评测、加好友、云存档，很多国外游戏在打折。</p>
+            <p class="yq-site-note"><b>注意事项：</b>下载游戏非常耗流量，20G/30G 套餐不够用，建议只用来看商店/社区或者有 Wi‑Fi 再接；注意账号二次验证，不要买低价黑号，跨区购买可能违反平台规则。</p>
+          </div>
+          <div class="yq-site-card warn">
+            <div class="yq-site-head"><span class="ico">🔞</span><h4>Pornhub（P站）</h4><a href="https://www.pornhub.com" target="_blank" rel="noopener">pornhub.com ↗</a></div>
+            <p><b>干什么用：</b>成人视频网站，仅面向 18 岁以上成年人。</p>
+            <p class="yq-site-note"><b>注意事项：</b>请遵守当地法律法规，未成年人不要访问；不要在上班、学校等公共场合打开；不要下载陌生插件/文件或输入账号密码，注意广告跳转、恶意链接和病毒；建议做好隐私保护。</p>
           </div>
         </div>
-        <p class="yq-beginner-note">💡 <b>新手提醒：</b>① 视频比较耗流量，高清视频 1 小时可能用掉 0.7～3 GB，20G/30G 套餐请留意 App 里的剩余流量；② 打不开某个网站先换线路或换浏览器，有些网站本身限制地区/需要登录；③ 银行、支付等敏感操作请在确认是官方 HTTPS 网站后再进行，不要在陌生页面输入密码；④ 不要把账号密码、恢复码发给任何人。</p>
+        <p class="yq-more-links">🔎 其他常用：<a href="https://www.google.com" target="_blank" rel="noopener">Google</a> · <a href="https://www.wikipedia.org" target="_blank" rel="noopener">Wikipedia</a> · <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a> · <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a> · <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> · <a href="https://www.reddit.com" target="_blank" rel="noopener">Reddit</a> · <a href="https://discord.com" target="_blank" rel="noopener">Discord</a> · <a href="https://github.com" target="_blank" rel="noopener">GitHub</a></p>
+        <p class="yq-beginner-note">💡 <b>新手提醒：</b>① 视频比较耗流量，高清视频 1 小时可能用掉 0.7～3 GB，20G/30G 套餐请留意 App 里的剩余流量；② 打不开某个网站先换线路或换浏览器，有些网站本身限制地区/需要登录；③ 银行、支付等敏感操作请在确认是官方 HTTPS 网站后再进行，不要在陌生页面输入密码；④ 不要把账号密码、恢复码发给任何人；⑤ 请遵守当地法律法规，不要传播/下载违法内容。</p>
       </div>
     </div>
     <div class="yq-callout" style="max-width: 900px; margin-left:auto; margin-right:auto;">
@@ -967,7 +968,7 @@
     </div>
   </section>
 
-  <p class="yq-foot-note">原始人加速器 · Android 客户端 v1.3.1 · 仅提供安卓安装包<br>请从本站或官方 GitHub Releases 下载；如遇问题请通过上方「联系我们」反馈。</p>
+  <p class="yq-foot-note">原始人加速器 · Android 客户端 v1.3.2 · 仅提供安卓安装包<br>请从本站或官方 GitHub Releases 下载；如遇问题请通过上方「联系我们」反馈。</p>
 </div>
 
 <script>
