@@ -1,12 +1,12 @@
 {
-  "version": "1.4.0",
-  "versionCode": 4000021,
-  "apk_url": "https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.4.0/Yuanqiren-1.4.0-android.apk",
-  "apk_name": "Yuanqiren-1.4.0-android.apk",
-  "sha256": "bce22abd5790e8d3220e8b0eb96ba9242576bc319a5e31ba3269b44d63bbe4ee",
-  "size": 36264265,
+  "version": "1.4.1",
+  "versionCode": 4000022,
+  "apk_url": "https://github.com/Long-J1/Long-J1.github.io/releases/download/yuanqiren-v1.4.1/Yuanqiren-1.4.1-android.apk",
+  "apk_name": "Yuanqiren-1.4.1-android.apk",
+  "sha256": "394e4b024a2eb88a204dc733544fe1e32e4a357fca13250937d9910d24305175",
+  "size": 36264517,
   "size_text": "34.6 MB",
-  "published_at": "2026-12-26",
+  "published_at": "2026-12-27",
   "min_android": "Android 7.0 及以上",
-  "notes": "1. 登录界面大简化：最上面一个框填管理员兑换码或朋友邀请码，一键开通并登录（自动生成账号、绑定本机，弹窗显示一次性账号/密码/恢复码）；中间用户名密码登录；下面注册新账号 / 换手机恢复账号。\n2. 兑换码和邀请码统一入口，自动识别：兑换码直接到账流量和天数；朋友的邀请码自动记录邀请关系。\n3. 下线旧激活码入口，界面更清爽；每台手机绑定一个账号，换手机用恢复码换绑，账号更安全。\n4. 邀请好友：好友填你的邀请码并完成首次付费后，你自动获得 +2 GiB 流量、+3 天有效期。\n5. 软件内检查更新：打开 App 自动检查新版本，也可在「我的账号」手动检查并下载安装。"
+  "notes": "1. 修复已知问题，优化网站识别，使用更流畅。\n2. 登录、兑换码/邀请码一键开通、邀请好友、软件内更新等功能与 1.4.0 相同。"
 }
