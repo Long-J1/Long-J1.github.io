@@ -399,6 +399,20 @@
   .yq-step .num { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9px; background: var(--yq-soft); border: 1px solid var(--yq-line); color: var(--yq-accent-strong); font-family: Consolas, monospace; font-size: 12px; font-weight: 800; }
   .yq-step h4 { margin: 9px 0 5px; font-size: .94em; color: var(--text); line-height: 1.45; }
   .yq-step p { margin: 0; color: var(--text-2); font-size: 12.5px; line-height: 1.7; }
+  .yq-beginner { margin-top: 20px; }
+  .yq-beginner-card { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 18px; padding: 22px; box-shadow: 0 12px 32px var(--shadow); }
+  .yq-beginner-card h3 { margin: 0 0 8px; padding: 0; border: 0; font-size: 1.25em; color: var(--text); }
+  .yq-beginner-lead { margin: 0 0 16px; color: var(--text-2); font-size: 13.5px; line-height: 1.85; }
+  .yq-beginner-lead b { color: var(--yq-accent-strong); }
+  .yq-beginner-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+  .yq-beginner-item { background: rgba(252, 249, 242, .72); border: 1px solid rgba(59, 93, 143, .14); border-radius: 13px; padding: 13px 14px; }
+  html.night .yq-beginner-item { background: rgba(29, 46, 72, .55); border-color: rgba(160, 188, 225, .18); }
+  .yq-beginner-item h4 { margin: 0 0 7px; font-size: .96em; color: var(--text); line-height: 1.45; }
+  .yq-beginner-item ul { margin: 0; padding-left: 17px; color: var(--text-2); font-size: 12.5px; line-height: 1.8; }
+  .yq-beginner-item li { margin: 2px 0; }
+  .yq-beginner-item li b { color: var(--text); font-weight: 650; }
+  .yq-beginner-note { margin: 14px 0 0; padding-top: 12px; border-top: 1px dashed var(--line); color: var(--text-2); font-size: 12.5px; line-height: 1.85; }
+  .yq-beginner-note b { color: var(--text); }
 
   /* ---------- FAQ ---------- */
   .yq-faq-list { max-width: 900px; margin: 0 auto; display: flex; flex-direction: column; gap: 9px; }
@@ -440,6 +454,7 @@
     .yq-hero-visual { margin-top: 6px; }
     .yq-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yq-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .yq-beginner-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yq-platforms { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .yq-download-card { grid-template-columns: 1fr; }
     .yq-contact-card { grid-template-columns: 1fr; }
@@ -454,8 +469,9 @@
     .yq-cta .yq-btn { width: 100%; }
     .yq-hero-meta { gap: 6px 12px; font-size: 12px; }
     .yq-phone { width: 222px; }
-    .yq-features, .yq-plans, .yq-steps, .yq-intent-grid { grid-template-columns: 1fr; }
+    .yq-features, .yq-plans, .yq-steps, .yq-beginner-grid, .yq-intent-grid { grid-template-columns: 1fr; }
     .yq-section { margin: 28px 0; }
+    .yq-beginner-card { padding: 17px 16px; }
     .yq-sec-head h2, .yq-section h2.yq-h2 { font-size: 1.42em; }
     .yq-download-card, .yq-contact-card { padding: 18px; border-radius: 16px; }
     .yq-btn.big { padding: 14px 20px; font-size: 15px; }
@@ -733,27 +749,107 @@
       <div class="yq-step">
         <span class="num">02</span>
         <h4>注册 / 登录账号</h4>
-        <p>打开 App →「账号与登录」注册，保存好一次性恢复码；旧激活码用户可直接继续旧流程。</p>
+        <p>打开 App，点主界面顶部「账号登录」注册新账号，并保存好一次性恢复码；旧激活码用户可继续旧流程。</p>
       </div>
       
       <div class="yq-step">
         <span class="num">03</span>
-        <h4>选择线路并连接</h4>
-        <p>在主界面选一条合适线路，点击连接按钮，按系统提示允许 VPN 连接。</p>
+        <h4>测延迟 → 选线路 → 连接</h4>
+        <p>先点主界面顶部「延迟测试」，等几秒看线路结果，优先选绿色低延迟线路；再点右下角圆形连接按钮，按提示允许 VPN 连接。</p>
       </div>
       
       <div class="yq-step">
         <span class="num">04</span>
         <h4>选择套餐并付款</h4>
-        <p>进入「充值 / 我的账号」→ 选套餐 → 下单，用微信扫页面二维码付款，备注页面显示的订单码。</p>
+        <p>点主界面顶部「充值套餐」→ 选 20G/30G 套餐 → 下单，复制订单码后用微信扫页面二维码付款，备注填当前订单码。</p>
       </div>
       
       <div class="yq-step">
         <span class="num">05</span>
         <h4>等待自动到账</h4>
-        <p>通常几秒内自动到账；如显示待核实，请保留订单码和付款截图，通过下方反馈渠道联系我们。</p>
+        <p>通常几秒到十几秒自动到账；没到账或显示待核实，请保留订单码和付款截图，通过下方「联系我们」反馈。</p>
       </div>
       
+    </div>
+    <div class="yq-beginner">
+      <div class="yq-beginner-card">
+        <h3>🌏 小白入门导航：连上之后能玩什么？</h3>
+        <p class="yq-beginner-lead">很多人第一次连上后不知道该打开什么。先用浏览器访问 <b>google.com</b> 或 <b>youtube.com</b>：能正常打开就说明线路生效了；打不开先换一条低延迟线路再试。下面是常用的国外网站和 App，按兴趣挑着用就行（部分服务需要注册账号、验证手机号或有地区限制，以实际服务规则为准）。</p>
+        <div class="yq-beginner-grid">
+          <div class="yq-beginner-item">
+            <h4>🔍 搜索与百科</h4>
+            <ul>
+              <li><b>Google</b>：最常用的搜索、翻译、地图</li>
+              <li><b>Bing 国际版</b>：备用搜索</li>
+              <li><b>Wikipedia</b>：维基百科，查资料很方便</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>🎬 视频与影视</h4>
+            <ul>
+              <li><b>YouTube</b>：教程、音乐、科技、纪录片都有</li>
+              <li><b>Netflix / Disney+ / Prime Video</b>：海外影视（多需订阅/地区账号）</li>
+              <li><b>Twitch</b>：游戏直播</li>
+              <li><b>TikTok 国际版</b>：短视频</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>💬 社交与社区</h4>
+            <ul>
+              <li><b>X（原 Twitter）</b>：资讯、科技、行业动态</li>
+              <li><b>Instagram / Threads</b>：图片与生活分享</li>
+              <li><b>Reddit</b>：按兴趣分区的英文论坛</li>
+              <li><b>Discord / Telegram</b>：群组和兴趣社区</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>🤖 AI 工具</h4>
+            <ul>
+              <li><b>ChatGPT</b>：chatgpt.com</li>
+              <li><b>Claude</b>：claude.ai</li>
+              <li><b>Gemini</b>：gemini.google.com</li>
+              <li><b>Perplexity</b>：AI 搜索与资料整理</li>
+              <li><b>Hugging Face</b>：开源模型与 AI 工具</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>📚 学习与技术</h4>
+            <ul>
+              <li><b>Coursera / edX</b>：国外大学公开课</li>
+              <li><b>Khan Academy</b>：免费基础课程</li>
+              <li><b>freeCodeCamp</b>：免费学编程</li>
+              <li><b>GitHub / Stack Overflow</b>：代码与技术问答</li>
+              <li><b>arXiv / Google Scholar</b>：论文与学术搜索</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>🎵 音乐与播客</h4>
+            <ul>
+              <li><b>Spotify</b>：海外音乐流媒体（部分地区需会员）</li>
+              <li><b>SoundCloud</b>：独立音乐人作品</li>
+              <li><b>YouTube Music</b>：MV 与歌单</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>🛒 生活与出行</h4>
+            <ul>
+              <li><b>Amazon / eBay</b>：海外购物参考</li>
+              <li><b>Booking / Airbnb</b>：酒店与民宿查询</li>
+              <li><b>Google Maps / Earth</b>：国外地图与街景</li>
+            </ul>
+          </div>
+          <div class="yq-beginner-item">
+            <h4>🎮 游戏与工具</h4>
+            <ul>
+              <li><b>Steam / Epic Games</b>：游戏平台与社区</li>
+              <li><b>Speedtest</b>：测速网站</li>
+              <li><b>WhatIsMyIP</b>：查看当前出口 IP/地区</li>
+              <li><b>Cloudflare</b>：网络工具与状态查询</li>
+            </ul>
+          </div>
+        </div>
+        <p class="yq-beginner-note">💡 <b>新手提醒：</b>① 视频比较耗流量，高清视频 1 小时可能用掉 0.7～3 GB，20G/30G 套餐请留意 App 里的剩余流量；② 打不开某个网站先换线路或换浏览器，有些网站本身限制地区/需要登录；③ 银行、支付等敏感操作请在确认是官方 HTTPS 网站后再进行，不要在陌生页面输入密码；④ 不要把账号密码、恢复码发给任何人。</p>
+      </div>
     </div>
     <div class="yq-callout" style="max-width: 900px; margin-left:auto; margin-right:auto;">
       <span>📌</span>
@@ -797,7 +893,7 @@
       
       <details class="yq-faq">
         <summary>怎么充值？付款后多久到账？</summary>
-        <div class="yq-faq-a">在 App「充值 / 我的账号」页面选择套餐并下单，用微信扫码付款，备注页面显示的订单码。付款后系统通常几秒到十几秒自动加流量；超过几分钟没到账，请保留订单码和支付截图，通过页面下方反馈渠道联系我们人工核实。</div>
+        <div class="yq-faq-a">点 App 主界面顶部「充值套餐」（或左上角菜单 →「充值 / 我的账号」），选择套餐并下单，用微信扫码付款，备注页面显示的订单码。付款后系统通常几秒到十几秒自动加流量；超过几分钟没到账，请保留订单码和支付截图，通过页面下方反馈渠道联系我们人工核实。</div>
       </details>
       
       <details class="yq-faq">
@@ -821,8 +917,8 @@
       </details>
       
       <details class="yq-faq">
-        <summary>连接不上 / 速度慢怎么办？</summary>
-        <div class="yq-faq-a">先在 App 主界面换一条其他线路试试，确认手机网络正常后重新连接。如果所有线路都不可用，请记录大概时间、所在地区和 App 版本，通过下方反馈渠道告诉我们。</div>
+        <summary>连接不上 / 连上没网络 / 速度慢怎么办？</summary>
+        <div class="yq-faq-a">先在 App 主界面点顶部「延迟测试」，等结果出来后优先选绿色低延迟线路，再点右下角连接按钮；如果都显示超时，先确认手机联网、账号有剩余流量且在有效期内。仍不行就切换 Wi‑Fi/移动数据、断开重连，或记录时间、地区和 App 版本通过下方反馈渠道告诉我们。</div>
       </details>
       
       <details class="yq-faq">
