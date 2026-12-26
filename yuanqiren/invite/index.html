@@ -104,8 +104,8 @@
     </div>
 
     <div class="actions">
-      <a class="btn primary" id="downloadBtn" href="../yuanqiren/" target="_blank" rel="noopener" aria-disabled="true">正在获取最新安装包…</a>
-      <a class="btn ghost" href="../yuanqiren/">查看官网 · 使用教程 · 常见问题</a>
+      <a class="btn primary" id="downloadBtn" href="../" target="_blank" rel="noopener" aria-disabled="true">正在获取最新安装包…</a>
+      <a class="btn ghost" href="../">查看官网 · 使用教程 · 常见问题</a>
     </div>
     <div class="status" id="status">正在读取版本信息…</div>
     <div class="sub mono" id="shaLine" style="display:none"></div>
@@ -126,7 +126,7 @@
 
   <div class="foot">
     原始人加速器 · 邀请落地页 · 仅提供安卓安装包<br>
-    <a href="../yuanqiren/">返回官网首页</a>
+    <a href="../">返回官网首页</a>
   </div>
 </div>
 <div class="toast" id="toast"></div>
@@ -227,13 +227,13 @@
   applyInfo(FALLBACK, true);
   var u = FALLBACK.apk_url;
   if (!u || u.indexOf("__") === 0) {
-    $("downloadBtn").href = "../yuanqiren/";
+    $("downloadBtn").href = "../";
     $("downloadBtn").textContent = "前往官网下载最新安装包";
     $("downloadBtn").removeAttribute("aria-disabled");
     $("status").textContent = "请点上方按钮前往官网下载";
     started = true; // 占位失败时不自动跳转
   }
-  fetch("../yuanqiren/update.json?t=" + Date.now(), {cache: "no-store"})
+  fetch("../update.json?t=" + Date.now(), {cache: "no-store"})
     .then(function(r){ if (!r.ok) throw new Error("http " + r.status); return r.json(); })
     .then(function(j){
       if (j && j.versionCode && FALLBACK.versionCode && j.versionCode < FALLBACK.versionCode) return;
