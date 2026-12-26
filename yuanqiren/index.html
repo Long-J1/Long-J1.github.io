@@ -469,23 +469,42 @@
     .yq-install-grid { grid-template-columns: 1fr; }
   }
   @media (max-width: 560px) {
-    .yq-hero { margin-top: 14px; padding: 28px 19px 26px; border-radius: 20px; }
-    .yq-hero h1 { font-size: 2.05em; }
-    .yq-hero-tag { font-size: 1.06em; }
-    .yq-hero-lead { font-size: 14px; }
-    .yq-cta { flex-direction: column; align-items: stretch; }
+    .yq-page { padding: 2px 0 22px; }
+    .yq-hero { margin: 10px 0 22px; padding: 24px 16px 22px; border-radius: 20px; gap: 18px; }
+    .yq-hero h1 { font-size: 1.95em; margin-top: 14px; }
+    .yq-hero-tag { font-size: 1.04em; }
+    .yq-hero-lead { font-size: 14px; margin-bottom: 18px; line-height: 1.75; }
+    .yq-eyebrow { font-size: 11.5px; line-height: 1.55; padding: 6px 10px; max-width: 100%; }
+    .yq-cta { flex-direction: column; align-items: stretch; gap: 9px; }
     .yq-cta .yq-btn { width: 100%; }
-    .yq-hero-meta { gap: 6px 12px; font-size: 12px; }
-    .yq-phone { width: 222px; }
-    .yq-features, .yq-plans, .yq-steps, .yq-beginner-grid, .yq-sites { grid-template-columns: 1fr; }
-    .yq-section { margin: 28px 0; }
+    .yq-hero-meta { gap: 6px 12px; font-size: 12px; margin-top: 15px; }
+    .yq-phone { width: 210px; }
+    .yq-phone-screen { min-height: 360px; padding: 13px 11px; }
+    .yq-features, .yq-plans, .yq-steps, .yq-beginner-grid, .yq-sites, .yq-platforms, .yq-install-grid { grid-template-columns: 1fr; }
+    .yq-section { margin: 24px 0; }
     .yq-beginner-card { padding: 17px 16px; }
+    .yq-sec-head { margin-bottom: 16px; }
     .yq-sec-head h2, .yq-section h2.yq-h2 { font-size: 1.42em; }
-    .yq-download-card, .yq-contact-card { padding: 18px; border-radius: 16px; }
-    .yq-btn.big { padding: 14px 20px; font-size: 15px; }
+    .yq-download-card, .yq-contact-card { padding: 16px 14px; border-radius: 16px; gap: 16px; }
+    .yq-platform { padding: 12px 13px; }
+    .yq-platform .pstat { white-space: normal; }
+    .yq-ios-banner { flex-direction: column; align-items: stretch; padding: 14px; gap: 11px; }
+    .yq-ios-banner .yq-btn { width: 100%; white-space: normal; }
+    .yq-dl-info h3 { font-size: 1.35em; }
+    .yq-dl-action .yq-btn { width: 100%; white-space: normal; }
+    .yq-dl-action .small { line-height: 1.9; }
+    .yq-btn.big { padding: 14px 18px; font-size: 15px; }
+    .yq-plan { padding: 18px 15px; }
+    .yq-callout { padding: 11px 12px; font-size: 12.5px; }
     .yq-video-box { border-radius: 14px; }
     .yq-faq summary { padding: 12px 42px 12px 14px; font-size: 14px; }
     .yq-faq-a { padding: 0 14px 13px; }
+  }
+  @media (max-width: 380px) {
+    .yq-hero { padding: 20px 13px 20px; }
+    .yq-hero h1 { font-size: 1.78em; }
+    .yq-phone { width: 192px; }
+    .yq-code { letter-spacing: 2px; }
   }
 </style>
 

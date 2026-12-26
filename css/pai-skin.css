@@ -286,8 +286,16 @@ html.night .article-inner code {
 #pai-uptime { letter-spacing: .5px; }
 
 /* ---------------- 移动端 ---------------- */
+html, body { max-width: 100%; }
+body { overflow-x: clip; }
 @media (max-width: 768px) {
-  .pai-aura .b1, .pai-aura .b2, .pai-aura .b3 { width: 90vw; height: 80vw; }
+  .pai-aura .b1, .pai-aura .b2, .pai-aura .b3 { width: 90vw; height: 80vw; animation: none !important; }
+  .pai-petal { display: none !important; }
+  #search-form-wrap, .nav-search-btn { display: none !important; }
+  .mobile-nav-link { color: #ece7fa !important; font-size: 15px; padding: 13px 18px; }
+  #mobile-nav { overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .article, .block { border-radius: 14px; }
+  .outer { padding: 0 14px; }
 }
 
 /* ---------------- 手机抽屉 #mobile-nav ----------------
