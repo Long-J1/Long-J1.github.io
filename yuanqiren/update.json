@@ -1,12 +1,12 @@
 {
-  "version": "1.4.4",
-  "versionCode": 4000025,
-  "apk_url": "https://yq-ios-longj1.hk.frps.uk/yuanqiren/download/Yuanqiren-1.4.4-android.apk",
-  "apk_name": "Yuanqiren-1.4.4-android.apk",
-  "sha256": "04b4110daefc64e94412cfe5ae0d3b19eac21d175410f004360028c552c9cfbd",
-  "size": 36268213,
+  "version": "1.5.0",
+  "versionCode": 4000027,
+  "apk_url": "https://yq-ios-longj1.hk.frps.uk/yuanqiren/download/SeaLevel-1.5.0-android.apk",
+  "apk_name": "SeaLevel-1.5.0-android.apk",
+  "sha256": "89f237e7bb9a682d9e146f1ece9b30361d74fcdcfcf5e63a9ae0d42eb0b1e58b",
+  "size": 36268001,
   "size_text": "34.6 MB",
-  "published_at": "2026-12-27",
+  "published_at": "2027-01-01",
   "min_android": "Android 7.0 及以上",
   "notes": "修复已知问题，使用更流畅。"
 }

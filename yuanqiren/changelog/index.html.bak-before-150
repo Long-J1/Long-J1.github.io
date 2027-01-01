@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>更新日志 · SeaLevel</title>
+<meta name="description" content="SeaLevel 官网版本更新日志：1.4.0 全新统一版本。">
+<style>
+  :root{--ink:#16243a;--muted:#5d6e85;--line:rgba(59,93,143,.16);--card:#fffdf8;--brand:#1f3a5f;--brand-2:#2f5283;--soft:#eef3fa;--green:#168a4a}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);line-height:1.75;-webkit-font-smoothing:antialiased;
+    background:radial-gradient(1100px 520px at 85% -8%,#e7eef9 0%,transparent 60%),radial-gradient(900px 480px at -10% 0%,#f7eedb 0%,transparent 58%),#f8f5ef;min-height:100vh;padding:22px 14px 36px}
+  .wrap{max-width:760px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;justify-content:center;margin:4px 0 16px;text-decoration:none;color:var(--ink)}
+  .logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#2f5283,#1b3355);color:#f6ecd4;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;box-shadow:0 8px 18px rgba(31,58,95,.25)}
+  .brand b{font-size:17px;letter-spacing:.5px}
+  .top{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 20px;box-shadow:0 18px 44px rgba(31,58,95,.10);margin-bottom:14px}
+  .eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--brand-2);background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 10px;margin-bottom:10px}
+  .eyebrow i{width:6px;height:6px;border-radius:50%;background:var(--green);display:inline-block}
+  h1{font-size:25px;line-height:1.3;margin:0 0 6px;letter-spacing:-.2px}
+  .lead{margin:0;color:var(--muted);font-size:14.5px}
+  .links{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:9px 16px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;border:1px solid transparent}
+  .btn.primary{background:linear-gradient(145deg,#31578a,#1d385d);color:#fff;box-shadow:0 10px 22px rgba(31,58,95,.22)}
+  .btn.ghost{background:#fff;color:var(--brand);border-color:rgba(47,82,131,.28)}
+  .ver{background:var(--card);border:1px solid rgba(47,82,131,.42);border-radius:18px;padding:20px 18px 16px;margin-bottom:13px;box-shadow:0 16px 38px rgba(31,58,95,.14)}
+  .ver-head{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+  .ver-no{font-size:21px;font-weight:800;color:var(--brand);letter-spacing:-.2px}
+  .tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;background:#e4f6ea;color:var(--green);border:1px solid #bfe6cc}
+  .date{font-size:12.5px;color:var(--muted)}
+  .ver ul{margin:8px 0 0;padding-left:20px}
+  .ver li{margin:5px 0;font-size:14.5px}
+  .ver li b{color:#10203a}
+  .meta{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--muted);word-break:break-all}
+  .meta code{font-family:Consolas,monospace;font-size:11.5px;color:#44566e}
+  .old{background:#f1f5fa;border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:13.5px;color:var(--muted);line-height:1.8}
+  .old b{color:var(--ink)}
+  .foot{text-align:center;font-size:12px;color:#8090a5;margin-top:16px;line-height:1.9}
+  .foot a{color:var(--brand-2)}
+  @media (min-width:560px){.top{padding:28px 26px}.ver{padding:24px 26px 18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="brand" href="../"><span class="logo">S</span><b>SeaLevel</b></a>
+
+  <div class="top">
+    <span class="eyebrow"><i></i>CHANGELOG · 更新日志</span>
+    <h1>1.4.4 · 最新正式版</h1>
+    <p class="lead">从 1.4.0 开始只保留一个正式版本，之前 1.3.x 测试版本全部下架。以后每次发新版都在这里记清楚。</p>
+    <div class="links">
+      <a class="btn primary" href="../#download">⬇ 下载 1.4.4</a>
+      <a class="btn ghost" href="../">返回官网首页</a>
+      <a class="btn ghost" href="../invite/">邀请好友落地页</a>
+    </div>
+  </div>
+
+  <div class="ver">
+    <div class="ver-head"><span class="ver-no">v1.4.4</span><span class="tag">最新版</span><span class="date">2026-12-27</span></div>
+    <ul>
+      <li><b>修复已知问题，使用更流畅。</b></li>
+    </ul>
+    <div class="meta">版本：1.4.4（versionCode 4000025） · 文件：Yuanqiren-1.4.4-android.apk · 34.6 MB · Android 7.0+<br>SHA-256：<code>04b4110daefc64e94412cfe5ae0d3b19eac21d175410f004360028c552c9cfbd</code></div>
+  </div>
+
+  <div class="ver">
+    <div class="ver-head"><span class="ver-no">v1.4.3</span><span class="tag">历史版本</span><span class="date">2026-12-27</span></div>
+    <ul>
+      <li><b>修复已知问题，使用更流畅。</b></li>
+    </ul>
+    <div class="meta">版本：1.4.3（versionCode 4000024） · 文件：Yuanqiren-1.4.3-android.apk · 34.6 MB · Android 7.0+<br>SHA-256：<code>11912fd9e590e9b520a6af0570aacc6d312ba07baf7009a5276af6936e83614a</code></div>
+  </div>
+
+  <div class="ver">
+    <div class="ver-head"><span class="ver-no">v1.4.2</span><span class="tag">历史版本</span><span class="date">2026-12-27</span></div>
+    <ul>
+      <li><b>修复已知问题，使用更流畅</b>；登录、兑换码/邀请码一键开通、邀请好友、软件内更新等功能不变。</li>
+    </ul>
+    <div class="meta">版本：1.4.2（versionCode 4000023） · 文件：Yuanqiren-1.4.2-android.apk · 34.6 MB · Android 7.0+<br>SHA-256：<code>23d9fa668391365f809ba23eec9135387a06731dfa7821b7d04f6cd90e96c0c8</code></div>
+  </div>
+
+  <div class="ver">
+    <div class="ver-head"><span class="ver-no">v1.4.1</span><span class="tag">历史版本</span><span class="date">2026-12-27</span></div>
+    <ul>
+      <li>修复已知问题，优化网站识别，使用更流畅；登录、兑换码/邀请码一键开通、邀请好友、软件内更新等功能与 1.4.0 相同。</li>
+    </ul>
+    <div class="meta">版本：1.4.1（versionCode 4000022） · 文件：Yuanqiren-1.4.1-android.apk · 34.6 MB</div>
+  </div>
+
+  <div class="ver">
+    <div class="ver-head"><span class="ver-no">v1.4.0</span><span class="tag">历史版本</span><span class="date">2026-12-26</span></div>
+    <ul>
+      <li><b>登录界面大简化</b>：页面分成清晰的三段（横线隔开）——① 最上面一个输入框，填<b>管理员发的兑换码</b>或<b>朋友发的邀请码</b>，点「一键开通并登录」；② 中间：用户名 + 密码登录；③ 下面：注册新账号（自己设用户名密码）、换手机 / 恢复账号（用户名 + 密码 + 恢复码）。</li>
+      <li><b>兑换码 / 邀请码统一一个入口</b>：管理员发的兑换码 = 福利（自动建号、绑定本机、立即可用流量和天数）；普通用户的邀请码 = 一键注册并记录邀请关系（不送流量，好友首单付费到账后邀请人 +2 GiB / +3 天）。两者填在同一个框里，系统自动识别。</li>
+      <li><b>下线旧激活码流程</b>：App 不再显示旧激活码入口和旧账户页，界面更清爽，1.4.0 起统一用新账号登录；每台手机绑定一个账号，换手机用「换手机 / 恢复账号」验证后换绑，账号更安全。</li>
+      <li><b>邀请好友得流量</b>：「我的账号 → 邀请好友」可以复制邀请码 / 邀请链接文案、分享给微信好友、直接发送安装包；好友注册时填你的邀请码，他第一次付费到账后你自动获得 +2 GiB 流量、+3 天有效期。</li>
+      <li><b>软件内检查更新</b>：打开 App 自动检查新版本（有新版才提示），也可以随时在「我的账号 → 检查更新」手动检查，点「立即更新」自动下载安装包并打开安装界面。</li>
+      <li><b>版本统一</b>：版本号 1.4.0（安装包 versionCode 4000021），旧 1.3.x 安装包与下载链接全部下架；后续所有人都用 1.4.x。</li>
+    </ul>
+  </div>
+
+  <div class="old">
+    <b>关于旧版本 1.3.0–1.3.7：</b>都是同一天的测试迭代版，没有正式对外使用，已全部下架。旧版 App 打开软件内更新仍会提示升级到 1.4.0，升级后账号数据保留（账号和流量都跟着账号走，不跟着安装包走）。
+  </div>
+
+  <div class="foot">
+    SeaLevel · 更新日志 · 仅提供安卓安装包<br>
+    <a href="../">返回官网首页</a> · <a href="../#faq">常见问题</a>
+  </div>
+</div>
+</body>
+</html>

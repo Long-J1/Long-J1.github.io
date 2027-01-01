@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>原始人加速器 · 邀请你一起用</title>
-<meta name="description" content="朋友邀请你使用原始人加速器：打开链接自动下载安卓安装包，注册时填写邀请码即可。">
+<title>SeaLevel · 邀请你一起用</title>
+<meta name="description" content="朋友邀请你使用SeaLevel：打开链接自动下载安卓安装包，注册时填写邀请码即可。">
 <style>
   :root{
     --ink:#16243a; --muted:#5d6e85; --line:rgba(59,93,143,.16); --card:#fffdf8;
@@ -78,7 +78,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="brand"><span class="logo">原</span><b>原始人加速器</b></div>
+  <div class="brand"><span class="logo">S</span><b>SeaLevel</b></div>
 
   <div class="wxbanner" id="wxBanner">
     <b>微信里不能直接下载安装包</b>
@@ -91,7 +91,7 @@
 
   <div class="card">
     <span class="eyebrow"><i></i>朋友邀请你一起用</span>
-    <h1>下载原始人加速器</h1>
+    <h1>下载SeaLevel</h1>
     <p class="lead">安卓手机专用。在浏览器打开本页会自动下载安装包；安装后打开 App，在最上面输入框填好友的邀请码，点「一键开通并登录」就行。</p>
 
     <div class="invite" id="inviteBox" style="display:none">
@@ -125,7 +125,7 @@
   </div>
 
   <div class="foot">
-    原始人加速器 · 邀请落地页 · 仅提供安卓安装包<br>
+    SeaLevel · 邀请落地页 · 仅提供安卓安装包<br>
     <a href="../">返回官网首页</a>
   </div>
 </div>
@@ -136,11 +136,11 @@
   "use strict";
   // 保底版本信息（读取同源 update.json 失败时使用）；发新版时与官网一起更新
   var FALLBACK = {
-    version: "1.4.4",
-    versionCode: 4000025,
-    apk_url: "https://yq-ios-longj1.hk.frps.uk/yuanqiren/download/Yuanqiren-1.4.4-android.apk",
-    sha256: "04b4110daefc64e94412cfe5ae0d3b19eac21d175410f004360028c552c9cfbd",
-    size: 36268213
+    version: "1.5.0",
+    versionCode: 4000027,
+    apk_url: "https://yq-ios-longj1.hk.frps.uk/yuanqiren/download/SeaLevel-1.5.0-android.apk",
+    sha256: "89f237e7bb9a682d9e146f1ece9b30361d74fcdcfcf5e63a9ae0d42eb0b1e58b",
+    size: 36268001
   };
   var qs = new URLSearchParams(location.search);
   var rawCode = (qs.get("c") || "").replace(/[^A-Za-z0-9-]/g, "").slice(0, 24).toUpperCase();
@@ -177,7 +177,7 @@
   $("copyCode") && ($("copyCode").onclick = function(){ copy(rawCode, "邀请码已复制：" + rawCode); });
   $("wxCopyLink").onclick = function(){ copy(pageLink, "链接已复制，去手机浏览器粘贴打开"); };
   $("wxCopyAll").onclick = function(){
-    var txt = "我在用「原始人加速器」" + (rawCode ? "，注册时填我的邀请码：" + rawCode : "") + "\n下载并注册：" + pageLink;
+    var txt = "我在用「SeaLevel」" + (rawCode ? "，注册时填我的邀请码：" + rawCode : "") + "\n下载并注册：" + pageLink;
     copy(txt, "邀请文案和链接已复制");
   };
 
