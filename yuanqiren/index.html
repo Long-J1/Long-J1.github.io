@@ -481,6 +481,9 @@
   .yq-fb-tip.err { color: #b91c1c; }
   .yq-contact-list { margin: 10px 0 0; padding-left: 18px; color: var(--text-2); font-size: 12.5px; line-height: 1.8; }
   .yq-foot-note { margin: 28px 0 0; text-align: center; color: var(--text-3); font-size: 12px; line-height: 1.8; }
+  .yq-ios-notice { max-width: 920px; margin: 0 auto 16px; background: #fff8ea; border: 2px solid #e0ac4f; border-radius: 16px; padding: 13px 14px; text-align: center; box-shadow: 0 10px 24px rgba(190,140,40,.14); }
+  .yq-ios-notice a { display: block; color: #6b4100; font-weight: 800; font-size: 15px; text-decoration: none; line-height: 1.6; }
+  .yq-ios-notice a span { display: block; font-size: 12.5px; font-weight: 600; color: #8a6423; margin-top: 2px; }
   /* ---------- 新手入口：安卓 / 苹果大卡片 ---------- */
   .yq-start-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .yq-start-card { background: var(--glass-strong); border: 1px solid var(--glass-border); border-radius: 20px; padding: 20px; box-shadow: 0 12px 32px var(--shadow); display: flex; flex-direction: column; gap: 12px; }
@@ -1267,6 +1270,41 @@
   if (clearBtn) clearBtn.addEventListener('click', function () { ta.value = ''; ta.focus(); say('已清空'); });
 })();
 </script>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || '';
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  if (!isIOS) return;
+  var page = document.querySelector('.yq-page');
+  if (!page) return;
+  // 1) 顶部醒目提示
+  if (!document.querySelector('.yq-ios-notice')) {
+    var box = document.createElement('div');
+    box.className = 'yq-ios-notice';
+    box.innerHTML = '<a href="/ios/tutorial/">📱 检测到你是 iPhone，不用下载安卓安装包<br>点这里直接看 iOS 教程 / 登录 →<span>苹果手机用 Safari 登录网页，配 AmneziaWG 扫码就能用</span></a>';
+    page.insertBefore(box, page.firstChild);
+  }
+  // 2) 首屏主按钮改成 iOS 教程入口
+  var firstPrimary = document.querySelector('.yq-cta .yq-btn.primary');
+  if (firstPrimary) {
+    firstPrimary.setAttribute('href', '/ios/tutorial/');
+    firstPrimary.textContent = '🍎 iPhone 点这里 → iOS 教程 / 登录';
+  }
+  // 3) iOS 卡片挪到安卓卡片上面
+  var grid = document.querySelector('.yq-start-grid');
+  var aCard = grid && grid.querySelector('.yq-start-card.android');
+  var iCard = grid && grid.querySelector('.yq-start-card.ios');
+  if (grid && aCard && iCard) grid.insertBefore(iCard, aCard);
+  // 4) 页面上所有 APK 下载链接改成 iOS 教程
+  var links = document.querySelectorAll('a[href$=".apk"], a[href*=".apk?"]');
+  for (var i = 0; i < links.length; i++) {
+    links[i].setAttribute('href', '/ios/tutorial/');
+    if (/下载|APK|安装包/.test(links[i].textContent)) links[i].textContent = '🍎 iPhone 点这里 → iOS 教程 / 登录';
+  }
+})();
+</script>
+
 </section>
         
           <aside id="sidebar">
